@@ -11,7 +11,6 @@
     :root {
       --desk-light: #e5be8b;
       --desk-dark: #cfa068;
-      --desk-line: #be8c52;
       --ink: #2b2623;
       --card-bg: #fffdf8;
       --green: #3d9970;
@@ -31,7 +30,6 @@
       font-family: 'Zen Maru Gothic', sans-serif;
       color: var(--ink);
       min-height: 100vh;
-      /* 机の木目風背景 */
       background-color: var(--desk-light);
       background-image:
         repeating-linear-gradient(
@@ -45,7 +43,6 @@
       padding: 16px 18px 40px;
     }
 
-    /* 上部バー（ましろ＆おすみ＋おとなボタン） */
     .top-bar {
       max-width: 1080px;
       margin: 0 auto 18px;
@@ -53,7 +50,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: rgba(255, 253, 248, 0.92);
+      background: rgba(255, 253, 248, 0.94);
       border: 3px solid var(--ink);
       border-radius: 20px;
       padding: 10px 16px;
@@ -67,9 +64,8 @@
     }
 
     .logo-text {
-      font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+      font-size: clamp(1.05rem, 2.5vw, 1.45rem);
       font-weight: 900;
-      letter-spacing: 0.03em;
     }
 
     .logo-tag {
@@ -95,15 +91,8 @@
       font-weight: 900;
       box-shadow: 0 3px 0 var(--ink);
       white-space: nowrap;
-      transition: transform 0.1s;
     }
 
-    .adult-btn:hover {
-      transform: translateY(-1px);
-      background: #fff4d6;
-    }
-
-    /* 机の上のメインエリア（左：カード群 / 右：プレビュー枠） */
     .desk-board {
       max-width: 1080px;
       margin: 0 auto;
@@ -113,7 +102,6 @@
       align-items: start;
     }
 
-    /* カード一覧エリア */
     .cards-area {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -138,16 +126,14 @@
     }
 
     .game-card:hover {
-      transform: translateY(-3px) rotate(-0.5deg);
-      box-shadow: 0 9px 0 var(--ink);
+      transform: translateY(-2px);
     }
 
     .game-card.is-selected {
       outline: 4px solid var(--yellow);
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
 
-    /* 机に貼った工作テープ風の飾り */
     .game-card::before {
       content: "";
       position: absolute;
@@ -156,7 +142,7 @@
       transform: translateX(-50%) rotate(-2deg);
       width: 54px;
       height: 15px;
-      background: rgba(255, 245, 190, 0.88);
+      background: rgba(255, 245, 190, 0.9);
       border: 1.5px solid rgba(43, 38, 35, 0.35);
       border-radius: 3px;
     }
@@ -167,7 +153,7 @@
       padding: 10px 12px;
       color: #fff;
       font-weight: 900;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -179,14 +165,14 @@
     .banner-blue   { background: var(--blue); }
     .banner-purple { background: var(--purple); }
 
-    .card-mini-icon {
-      width: 44px;
-      height: 44px;
+    .card-emoji {
+      font-size: 1.7rem;
+      line-height: 1;
       flex-shrink: 0;
     }
 
     .card-catch {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 900;
       line-height: 1.4;
     }
@@ -211,7 +197,6 @@
       color: var(--ink);
     }
 
-    /* 右側のプレビュー枠（画板・モニター風） */
     .preview-panel {
       background: var(--card-bg);
       border: 4px solid var(--ink);
@@ -225,8 +210,9 @@
     .preview-screen {
       border: 3px solid var(--ink);
       border-radius: 18px;
-      padding: 18px 16px;
+      padding: 20px 16px;
       min-height: 190px;
+      background: #e4f5ed;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -236,20 +222,20 @@
       transition: background 0.2s ease;
     }
 
-    .preview-art {
-      width: 112px;
-      height: 112px;
+    .preview-emoji {
+      font-size: 3.4rem;
+      line-height: 1.1;
       margin-bottom: 10px;
     }
 
     .preview-title {
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 900;
       margin-bottom: 6px;
     }
 
     .preview-line {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       line-height: 1.5;
       max-width: 340px;
@@ -261,7 +247,7 @@
       text-align: center;
       text-decoration: none;
       font-family: 'Zen Maru Gothic', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 900;
       padding: 14px 18px;
       border-radius: 18px;
@@ -303,18 +289,9 @@
 </head>
 <body>
 
-  <!-- 上部バー -->
   <header class="top-bar">
     <div class="logo-wrap">
-      <!-- ましろ＆おすみアイコン -->
-      <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
-        <ellipse cx="19" cy="17" rx="4.5" ry="12" fill="#ffffff" stroke="#2b2623" stroke-width="2.5"/>
-        <circle cx="20" cy="33" r="11" fill="#ffffff" stroke="#2b2623" stroke-width="2.5"/>
-        <circle cx="18" cy="32" r="1.8" fill="#2b2623"/>
-        <ellipse cx="45" cy="17" rx="4.5" ry="12" fill="#363230" stroke="#2b2623" stroke-width="2.5"/>
-        <circle cx="44" cy="33" r="11" fill="#363230" stroke="#2b2623" stroke-width="2.5"/>
-        <circle cx="46" cy="32" r="1.8" fill="#ffffff"/>
-      </svg>
+      <span style="font-size: 1.6rem;" aria-hidden="true">🐇🐰</span>
       <span class="logo-text">
         ましろとおすみ
         <span class="logo-tag">あそび机</span>
@@ -323,19 +300,13 @@
     <a href="for-adults.html" class="adult-btn">おとな・せんせいへ</a>
   </header>
 
-  <!-- 机の上エリア -->
   <main class="desk-board">
-    <!-- 左：あそびカード一覧 -->
     <section class="cards-area" aria-label="あそびえらび">
       <button type="button" class="game-card is-selected" data-key="kankatsu">
         <span class="sticker sticker-play">あそべるよ！</span>
         <div class="card-banner banner-green">
           <span>ぺたっと<br />かんさつ図鑑</span>
-          <svg class="card-mini-icon" viewBox="0 0 64 64" aria-hidden="true">
-            <circle cx="28" cy="30" r="14" fill="#fffdf8" stroke="#2b2623" stroke-width="3"/>
-            <line x1="38" y1="40" x2="52" y2="54" stroke="#f5b727" stroke-width="6" stroke-linecap="round"/>
-            <line x1="38" y1="40" x2="52" y2="54" stroke="#2b2623" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
+          <span class="card-emoji" aria-hidden="true">🔍</span>
         </div>
         <div class="card-catch">スタンプをぺたっ！じぶんだけのずかんをつくろう</div>
       </button>
@@ -344,11 +315,7 @@
         <span class="sticker sticker-wip">つくりちゅう</span>
         <div class="card-banner banner-red">
           <span>九九斬</span>
-          <svg class="card-mini-icon" viewBox="0 0 64 64" aria-hidden="true">
-            <line x1="16" y1="48" x2="48" y2="16" stroke="#fffdf8" stroke-width="6" stroke-linecap="round"/>
-            <line x1="16" y1="48" x2="48" y2="16" stroke="#2b2623" stroke-width="2.5" stroke-linecap="round"/>
-            <polygon points="48,10 51,18 59,18 52,23 55,31 48,26 41,31 44,23 37,18 45,18" fill="#f5b727" stroke="#2b2623" stroke-width="2"/>
-          </svg>
+          <span class="card-emoji" aria-hidden="true">⚔️</span>
         </div>
         <div class="card-catch">かけ算の剣で敵をたおせ！おはなしもかわるよ</div>
       </button>
@@ -357,11 +324,7 @@
         <span class="sticker sticker-wip">つくりちゅう</span>
         <div class="card-banner banner-blue">
           <span>前置詞<br />スライム</span>
-          <svg class="card-mini-icon" viewBox="0 0 64 64" aria-hidden="true">
-            <path d="M14 46 C14 28, 24 20, 32 20 C40 20, 50 28, 50 46 C50 52, 14 52, 14 46 Z" fill="#fffdf8" stroke="#2b2623" stroke-width="3"/>
-            <circle cx="27" cy="37" r="2.5" fill="#2b2623"/>
-            <circle cx="37" cy="37" r="2.5" fill="#2b2623"/>
-          </svg>
+          <span class="card-emoji" aria-hidden="true">💧</span>
         </div>
         <div class="card-catch">ことばのボタンでスライムをジャンプ＆ダッシュ！</div>
       </button>
@@ -370,22 +333,17 @@
         <span class="sticker sticker-wip">つくりちゅう</span>
         <div class="card-banner banner-purple">
           <span>よんで<br />そだてる</span>
-          <svg class="card-mini-icon" viewBox="0 0 64 64" aria-hidden="true">
-            <ellipse cx="32" cy="33" rx="13" ry="17" fill="#fffdf8" stroke="#2b2623" stroke-width="3"/>
-            <circle cx="28" cy="29" r="2.5" fill="#f5b727"/>
-            <circle cx="36" cy="36" r="3" fill="#3d9970"/>
-          </svg>
+          <span class="card-emoji" aria-hidden="true">📚</span>
         </div>
         <div class="card-catch">本をよむとキャラがしんか！どんな姿になるかな？</div>
       </button>
     </section>
 
-    <!-- 右：プレビュー枠 -->
     <aside class="preview-panel" aria-live="polite">
-      <div class="preview-screen" id="previewScreen" style="background: #e4f5ed;">
-        <div class="preview-art" id="previewArt"></div>
+      <div class="preview-screen" id="previewScreen">
+        <div class="preview-emoji" id="previewEmoji">🔍</div>
         <h2 class="preview-title" id="previewTitle">ぺたっとかんさつ図鑑</h2>
-        <p class="preview-line" id="previewLine">スタンプを押すだけで、虫や草花のきろくがかんたんにできるよ！</p>
+        <p class="preview-line" id="previewLine">スタンプを押すだけで、生きものや植物のきろくがかんたんに作れるよ！</p>
       </div>
       <a href="https://masshironamashiro-png.github.io/petattokansatsu-zukan/" target="_blank" rel="noopener noreferrer" class="preview-action action-go" id="previewAction">
         あそんでみる！
@@ -394,107 +352,94 @@
   </main>
 
   <script>
-    const items = {
-      kankatsu: {
-        title: 'ぺたっとかんさつ図鑑',
-        line: 'スタンプを押すだけで、生きものや植物のきろくがかんたんに作れるよ！',
-        bg: '#e4f5ed',
-        label: 'あそんでみる！',
-        url: 'https://masshironamashiro-png.github.io/petattokansatsu-zukan/',
-        isGo: true,
-        svg: `
-          <svg viewBox="0 0 112 112" width="112" height="112">
-            <path d="M24 76 C20 44, 48 20, 82 22 C82 54, 56 80, 24 76 Z" fill="#3d9970" stroke="#2b2623" stroke-width="3.5"/>
-            <circle cx="66" cy="62" r="21" fill="#ffffff" stroke="#2b2623" stroke-width="3.5"/>
-            <line x1="81" y1="77" x2="96" y2="92" stroke="#f5b727" stroke-width="8" stroke-linecap="round"/>
-            <line x1="81" y1="77" x2="96" y2="92" stroke="#2b2623" stroke-width="3" stroke-linecap="round"/>
-          </svg>`
-      },
-      kukuzan: {
-        title: '九九斬',
-        line: '九九にこたえて剣をふりおろそう！えらぶことばでおはなしもかわるよ。',
-        bg: '#fde8e4',
-        label: 'ましろとおすみが つくりちゅう！',
-        url: null,
-        isGo: false,
-        svg: `
-          <svg viewBox="0 0 112 112" width="112" height="112">
-            <polygon points="56,12 65,36 90,36 70,50 77,74 56,60 35,74 42,50 22,36 47,36" fill="#f5b727" stroke="#2b2623" stroke-width="3"/>
-            <line x1="26" y1="86" x2="84" y2="28" stroke="#e05a47" stroke-width="9" stroke-linecap="round"/>
-            <line x1="26" y1="86" x2="84" y2="28" stroke="#2b2623" stroke-width="3" stroke-linecap="round"/>
-          </svg>`
-      },
-      slime: {
-        title: '前置詞スライム',
-        line: '「in」「on」「over」などのボタンでスライムをうごかし、コースをすすめ！',
-        bg: '#e3effa',
-        label: 'ましろとおすみが つくりちゅう！',
-        url: null,
-        isGo: false,
-        svg: `
-          <svg viewBox="0 0 112 112" width="112" height="112">
-            <path d="M22 82 C22 50, 40 36, 56 36 C72 36, 90 50, 90 82 C90 92, 22 92, 22 82 Z" fill="#3b82c4" stroke="#2b2623" stroke-width="3.5"/>
-            <circle cx="45" cy="66" r="4.5" fill="#ffffff"/>
-            <circle cx="67" cy="66" r="4.5" fill="#ffffff"/>
-            <path d="M36 22 Q56 8 76 22" fill="none" stroke="#f5b727" stroke-width="5" stroke-linecap="round"/>
-          </svg>`
-      },
-      dokusho: {
-        title: '読書×そだてるゲーム',
-        line: '読んだ本のジャンルや、よんだときのきもちで、キャラの姿や色がかわるよ！',
-        bg: '#efe7f8',
-        label: 'ましろとおすみが つくりちゅう！',
-        url: null,
-        isGo: false,
-        svg: `
-          <svg viewBox="0 0 112 112" width="112" height="112">
-            <rect x="22" y="72" width="68" height="20" rx="6" fill="#8560a8" stroke="#2b2623" stroke-width="3"/>
-            <ellipse cx="56" cy="50" rx="20" ry="26" fill="#ffffff" stroke="#2b2623" stroke-width="3.5"/>
-            <circle cx="49" cy="45" r="4" fill="#f5b727"/>
-            <circle cx="64" cy="54" r="5" fill="#3d9970"/>
-          </svg>`
+    (function () {
+      var items = {
+        kankatsu: {
+          emoji: '🔍',
+          title: 'ぺたっとかんさつ図鑑',
+          line: 'スタンプを押すだけで、生きものや植物のきろくがかんたんに作れるよ！',
+          bg: '#e4f5ed',
+          label: 'あそんでみる！',
+          url: 'https://masshironamashiro-png.github.io/petattokansatsu-zukan/',
+          isGo: true
+        },
+        kukuzan: {
+          emoji: '⚔️',
+          title: '九九斬',
+          line: '九九にこたえて剣をふりおろそう！えらぶことばでおはなしもかわるよ。',
+          bg: '#fde8e4',
+          label: 'ましろとおすみが つくりちゅう！',
+          url: '',
+          isGo: false
+        },
+        slime: {
+          emoji: '💧',
+          title: '前置詞スライム',
+          line: '「in」「on」「over」などのボタンでスライムをうごかし、コースをすすめ！',
+          bg: '#e3effa',
+          label: 'ましろとおすみが つくりちゅう！',
+          url: '',
+          isGo: false
+        },
+        dokusho: {
+          emoji: '📚',
+          title: '読書×そだてるゲーム',
+          line: '読んだ本のジャンルや、よんだときのきもちで、キャラの姿や色がかわるよ！',
+          bg: '#efe7f8',
+          label: 'ましろとおすみが つくりちゅう！',
+          url: '',
+          isGo: false
+        }
+      };
+
+      var cards = document.querySelectorAll('.game-card');
+      var previewScreen = document.getElementById('previewScreen');
+      var previewEmoji = document.getElementById('previewEmoji');
+      var previewTitle = document.getElementById('previewTitle');
+      var previewLine = document.getElementById('previewLine');
+      var previewAction = document.getElementById('previewAction');
+
+      function renderPreview(key) {
+        var data = items[key];
+        if (!data) return;
+
+        for (var i = 0; i < cards.length; i++) {
+          if (cards[i].getAttribute('data-key') === key) {
+            cards[i].classList.add('is-selected');
+          } else {
+            cards[i].classList.remove('is-selected');
+          }
+        }
+
+        previewScreen.style.background = data.bg;
+        previewEmoji.textContent = data.emoji;
+        previewTitle.textContent = data.title;
+        previewLine.textContent = data.line;
+        previewAction.textContent = data.label;
+
+        if (data.isGo && data.url) {
+          previewAction.setAttribute('href', data.url);
+          previewAction.setAttribute('target', '_blank');
+          previewAction.setAttribute('rel', 'noopener noreferrer');
+          previewAction.className = 'preview-action action-go';
+        } else {
+          previewAction.removeAttribute('href');
+          previewAction.removeAttribute('target');
+          previewAction.removeAttribute('rel');
+          previewAction.className = 'preview-action action-wip';
+        }
       }
-    };
 
-    const cards = document.querySelectorAll('.game-card');
-    const previewScreen = document.getElementById('previewScreen');
-    const previewArt = document.getElementById('previewArt');
-    const previewTitle = document.getElementById('previewTitle');
-    const previewLine = document.getElementById('previewLine');
-    const previewAction = document.getElementById('previewAction');
-
-    function renderPreview(key) {
-      const data = items[key];
-      if (!data) return;
-
-      cards.forEach((c) => c.classList.toggle('is-selected', c.dataset.key === key));
-      previewScreen.style.background = data.bg;
-      previewArt.innerHTML = data.svg;
-      previewTitle.textContent = data.title;
-      previewLine.textContent = data.line;
-      previewAction.textContent = data.label;
-
-      if (data.isGo && data.url) {
-        previewAction.href = data.url;
-        previewAction.target = '_blank';
-        previewAction.rel = 'noopener noreferrer';
-        previewAction.className = 'preview-action action-go';
-      } else {
-        previewAction.removeAttribute('href');
-        previewAction.removeAttribute('target');
-        previewAction.className = 'preview-action action-wip';
+      for (var j = 0; j < cards.length; j++) {
+        (function (card) {
+          card.addEventListener('click', function () {
+            renderPreview(card.getAttribute('data-key'));
+          });
+        })(cards[j]);
       }
-    }
 
-    cards.forEach((card) => {
-      card.addEventListener('click', () => renderPreview(card.dataset.key));
-      card.addEventListener('mouseenter', () => {
-        if (window.innerWidth > 860) renderPreview(card.dataset.key);
-      });
-    });
-
-    // 初期表示
-    renderPreview('kankatsu');
+      renderPreview('kankatsu');
+    })();
   </script>
 </body>
 </html>

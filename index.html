@@ -13,7 +13,6 @@
       --desk-dark: #cfa068;
       --ink: #2b2623;
       --card-bg: #fffdf8;
-      /* 教科カラー：理科＝緑、算数＝青、英語・その他＝紫、国語・読書＝赤 */
       --col-science: #3b946e;
       --col-math: #3b7ec2;
       --col-other: #7d5ba6;
@@ -41,148 +40,220 @@
           transparent 48px
         ),
         linear-gradient(180deg, var(--desk-light) 0%, var(--desk-dark) 100%);
-      padding: 14px 16px 44px;
+      padding: 14px 16px 48px;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
     }
 
     /* 上部バー */
     .top-bar {
-      max-width: 1080px;
-      margin: 0 auto 16px;
+      background: rgba(255, 253, 248, 0.96);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      padding: 12px 16px;
+      box-shadow: 0 5px 0 var(--ink);
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .top-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(255, 253, 248, 0.95);
-      border: 3px solid var(--ink);
-      border-radius: 20px;
-      padding: 10px 14px;
-      box-shadow: 0 5px 0 var(--ink);
     }
 
-    .logo-wrap {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
-    .logo-title {
-      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+    .brand-title {
+      font-size: clamp(1.1rem, 2.8vw, 1.45rem);
       font-weight: 900;
       line-height: 1.15;
     }
 
-    .logo-sub {
+    .brand-sub {
       display: block;
       font-size: 0.72rem;
       font-weight: 700;
-      color: #5a534d;
+      color: #5b544e;
       margin-top: 2px;
     }
 
-    .top-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+    .adult-link {
+      text-decoration: none;
+      color: var(--ink);
+      background: #efe7d6;
+      border: 2.5px solid var(--ink);
+      border-radius: 13px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      box-shadow: 0 3px 0 var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.1s ease, background 0.15s ease;
     }
 
-    .mini-btn {
+    .adult-link:hover {
+      transform: translateY(-1px);
+      background: #fff3cf;
+    }
+
+    .sub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 2px dashed #dfd5c5;
+    }
+
+    .sub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       text-decoration: none;
       font-family: 'Zen Maru Gothic', sans-serif;
       color: var(--ink);
       background: #fffdf8;
       border: 2.5px solid var(--ink);
-      border-radius: 13px;
-      padding: 6px 11px;
-      font-size: 0.8rem;
+      border-radius: 14px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
       font-weight: 900;
       box-shadow: 0 3px 0 var(--ink);
       cursor: pointer;
-      white-space: nowrap;
       transition: transform 0.1s ease, background 0.15s ease;
     }
 
-    .mini-btn:hover {
+    .sub-btn:hover {
       transform: translateY(-1px);
-      background: #fff3cf;
+      background: #fff5d6;
     }
 
-    .mini-btn.pick-btn {
+    .sub-btn.recommend {
       background: var(--yellow);
     }
 
-    .mini-btn.adult-btn {
-      background: #efe7d6;
-    }
-
-    /* 机の上のメインエリア */
-    .desk-board {
-      max-width: 1080px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.15fr 0.95fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .cards-area {
+    /* 机の上のカード群 */
+    .cards-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      gap: 20px;
     }
 
-    .game-card {
+    .desk-card {
       background: var(--card-bg);
       border: 3.5px solid var(--ink);
       border-radius: 22px;
-      padding: 13px 13px 15px;
-      text-align: left;
-      cursor: pointer;
+      padding: 14px 14px 16px;
       position: relative;
-      font-family: 'Zen Maru Gothic', sans-serif;
-      color: var(--ink);
       box-shadow: 0 6px 0 var(--ink);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
 
-    .game-card:hover {
+    .desk-card:hover {
       transform: translateY(-2px);
     }
 
-    .game-card.is-selected {
+    .desk-card.picked {
       outline: 4px solid var(--yellow);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: 0 9px 0 var(--ink);
     }
 
-    /* 工作テープ風飾り */
-    .game-card::before {
+    /* カードごとの工作テープ／小物飾り */
+    .desk-card::before {
       content: "";
       position: absolute;
       top: -9px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-2deg);
+      left: 24px;
       width: 52px;
       height: 14px;
-      background: rgba(255, 246, 196, 0.92);
+      background: rgba(255, 246, 196, 0.94);
       border: 1.5px solid rgba(43, 38, 35, 0.35);
       border-radius: 3px;
+      transform: rotate(-3deg);
     }
 
-    .card-banner {
-      border: 2.5px solid var(--ink);
-      border-radius: 14px;
-      padding: 10px 12px;
-      color: #fff;
-      font-weight: 900;
-      font-size: 1.08rem;
+    .desk-prop {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* 各カードの机の小物位置 */
+    .prop-pin {
+      top: -8px;
+      right: 18px;
+    }
+
+    .prop-ruler {
+      bottom: -8px;
+      left: 16px;
+      transform: rotate(-2deg);
+    }
+
+    .prop-arrow {
+      top: -9px;
+      right: 16px;
+      transform: rotate(4deg);
+    }
+
+    .prop-ribbon {
+      top: -8px;
+      right: 20px;
+    }
+
+    .card-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 99px;
+      border: 2px solid var(--ink);
+    }
+
+    .badge-play {
+      background: #c5f5de;
+      color: var(--ink);
+    }
+
+    .badge-wip {
+      background: #ffe79e;
+      color: var(--ink);
+    }
+
+    .banner {
+      border: 2.5px solid var(--ink);
+      border-radius: 15px;
+      padding: 12px 14px;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.15rem;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .banner-science { background: var(--col-science); }
@@ -190,363 +261,224 @@
     .banner-other   { background: var(--col-other); }
     .banner-reading { background: var(--col-reading); }
 
-    .card-catch {
-      font-size: 0.88rem;
+    .catch-copy {
+      font-size: 0.92rem;
       font-weight: 900;
+      line-height: 1.45;
+    }
+
+    .wip-note {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #5b544e;
+      background: #f7f2e7;
+      border: 1.5px dashed #d3c7b4;
+      border-radius: 10px;
+      padding: 7px 10px;
       line-height: 1.4;
     }
 
-    .card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-top: auto;
-    }
-
-    .sticker {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 900;
-      padding: 2px 9px;
-      border-radius: 99px;
-      border: 2px solid var(--ink);
-    }
-
-    .sticker-play {
-      background: #c5f5de;
-      color: var(--ink);
-    }
-
-    .sticker-wip {
-      background: #ffe79e;
-      color: var(--ink);
-    }
-
-    .direct-play-link {
-      font-size: 0.78rem;
-      font-weight: 900;
-      color: var(--ink);
-      background: var(--yellow);
-      border: 2px solid var(--ink);
-      border-radius: 10px;
-      padding: 3px 9px;
-      text-decoration: none;
-    }
-
-    /* プレビュー枠 */
-    .preview-panel {
-      background: var(--card-bg);
-      border: 4px solid var(--ink);
-      border-radius: 26px;
-      padding: 16px;
-      box-shadow: 0 8px 0 var(--ink);
-      position: sticky;
-      top: 14px;
-    }
-
-    .preview-screen {
-      border: 3px solid var(--ink);
-      border-radius: 18px;
-      padding: 18px 16px;
-      min-height: 185px;
-      background: #e3f4ec;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      margin-bottom: 14px;
-      transition: background 0.2s ease;
-    }
-
-    .preview-title {
-      font-size: 1.35rem;
-      font-weight: 900;
-      margin-top: 8px;
-      margin-bottom: 6px;
-    }
-
-    .preview-line {
-      font-size: 0.96rem;
-      font-weight: 700;
-      line-height: 1.5;
-      max-width: 340px;
-    }
-
-    .preview-action {
+    .play-btn {
       display: block;
       width: 100%;
       text-align: center;
       text-decoration: none;
       font-family: 'Zen Maru Gothic', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 900;
-      padding: 13px 16px;
-      border-radius: 18px;
-      border: 3px solid var(--ink);
-      box-shadow: 0 5px 0 var(--ink);
-      transition: transform 0.1s ease;
-    }
-
-    .preview-action:hover {
-      transform: translateY(-2px);
-    }
-
-    .action-go {
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2.5px solid var(--ink);
       background: var(--yellow);
       color: var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+      margin-top: auto;
+      transition: transform 0.1s ease, background 0.15s ease;
     }
 
-    .action-wip {
-      background: #ece7dc;
-      color: #5c5650;
-      cursor: default;
+    .play-btn:hover {
+      transform: translateY(-1px);
+      background: #ffd15c;
     }
 
-    /* スマホ・タブレットでは押したカードのすぐ下にプレビューを表示 */
-    @media (max-width: 860px) {
-      .desk-board {
-        display: block;
-      }
-      .cards-area {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-      }
-      .preview-panel {
-        position: static;
-        margin: 4px 0 10px;
+    @media (max-width: 640px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
       }
     }
   </style>
 </head>
 <body>
+  <div class="wrap">
+    <!-- 上部バー -->
+    <header class="top-bar">
+      <div class="top-row">
+        <div class="brand">
+          <!-- 耳つきの白うさぎ＆黒うさぎアイコン -->
+          <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="#fffdf8" stroke="#2b2623" stroke-width="2.5"/>
+            <ellipse cx="16" cy="15" rx="3.8" ry="11" transform="rotate(-10 16 15)" fill="#ffffff" stroke="#2b2623" stroke-width="2.2"/>
+            <ellipse cx="25" cy="15" rx="3.8" ry="11" transform="rotate(8 25 15)" fill="#ffffff" stroke="#2b2623" stroke-width="2.2"/>
+            <circle cx="21" cy="35" r="10.5" fill="#ffffff" stroke="#2b2623" stroke-width="2.4"/>
+            <circle cx="18.5" cy="34" r="1.5" fill="#2b2623"/>
+            <circle cx="23.5" cy="34" r="1.5" fill="#2b2623"/>
+            <ellipse cx="39" cy="15" rx="3.8" ry="11" transform="rotate(-8 39 15)" fill="#2b2623" stroke="#2b2623" stroke-width="2.2"/>
+            <ellipse cx="48" cy="15" rx="3.8" ry="11" transform="rotate(10 48 15)" fill="#2b2623" stroke="#2b2623" stroke-width="2.2"/>
+            <circle cx="43" cy="35" r="10.5" fill="#2b2623" stroke="#2b2623" stroke-width="2.4"/>
+            <circle cx="40.5" cy="34" r="1.5" fill="#ffffff"/>
+            <circle cx="45.5" cy="34" r="1.5" fill="#ffffff"/>
+          </svg>
+          <div>
+            <span class="brand-title">ましろとおすみ</span>
+            <span class="brand-sub">小学生のまなびアプリ・ゲーム工房</span>
+          </div>
+        </div>
 
-  <header class="top-bar">
-    <div class="logo-wrap">
-      <!-- シンプルな白＆黒のミニロゴ（絵文字なし） -->
-      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
-        <rect x="3" y="3" width="58" height="58" rx="16" fill="#fffdf8" stroke="#2b2623" stroke-width="3"/>
-        <circle cx="24" cy="33" r="11" fill="#ffffff" stroke="#2b2623" stroke-width="3"/>
-        <circle cx="40" cy="33" r="11" fill="#2b2623" stroke="#2b2623" stroke-width="3"/>
-      </svg>
-      <div>
-        <span class="logo-title">ましろとおすみ</span>
-        <span class="logo-sub">小学生のまなびアプリ・ゲーム工房</span>
+        <a href="for-adults.html" class="adult-link">おとな・せんせいへ</a>
       </div>
-    </div>
 
-    <div class="top-actions">
-      <button type="button" class="mini-btn pick-btn" id="randomPickBtn">きょうのおすすめ</button>
-      <!-- ※フォーム作成後、下の # をGoogleフォーム等のURLに書き換えてください -->
-      <a href="#" class="mini-btn" id="letterPostLink">おてがみポスト</a>
-      <a href="for-adults.html" class="mini-btn adult-btn">おとな・せんせいへ</a>
-    </div>
-  </header>
+      <div class="sub-actions">
+        <button type="button" class="sub-btn recommend" id="recommendBtn">
+          <span>きょうのおすすめ</span>
+        </button>
 
-  <main class="desk-board">
-    <section class="cards-area" id="cardsArea" aria-label="あそびえらび">
-      <button type="button" class="game-card is-selected" data-key="kankatsu">
-        <span class="sticker sticker-play">あそべるよ！</span>
-        <div class="card-banner banner-science">
+        <a href="#" class="sub-btn" id="postBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="8" width="18" height="13" rx="2" fill="#fffdf8" stroke="#2b2623" stroke-width="2.2"/>
+            <path d="M7 8 V5 A5 5 0 0 1 17 5 V8" fill="none" stroke="#2b2623" stroke-width="2.2"/>
+            <line x1="8" y1="13" x2="16" y2="13" stroke="#2b2623" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>おてがみポスト</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 机の上のあそびカード -->
+    <main class="cards-grid" id="cardsGrid">
+      <!-- 1. ぺたっとかんさつ図鑑（緑＋丸画鋲・葉っぱ小物） -->
+      <article class="desk-card" data-card="kankatsu">
+        <svg class="desk-prop prop-pin" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" fill="#c5f5de" stroke="#2b2623" stroke-width="2.4"/>
+          <circle cx="10" cy="10" r="2.2" fill="#ffffff"/>
+        </svg>
+        <div class="card-top-row">
+          <span class="badge badge-play">あそべるよ！</span>
+        </div>
+        <div class="banner banner-science">
           <span>ぺたっと<br />かんさつ図鑑</span>
-          <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
-            <circle cx="17" cy="17" r="10" fill="#fffdf8" stroke="#2b2623" stroke-width="3"/>
-            <line x1="25" y1="25" x2="34" y2="34" stroke="#f5b727" stroke-width="5" stroke-linecap="round"/>
+          <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M8 27 C7 16, 17 8, 29 9 C29 21, 20 29, 8 27 Z" fill="#c5f5de" stroke="#2b2623" stroke-width="2.4"/>
+            <circle cx="24" cy="22" r="7" fill="#fffdf8" stroke="#2b2623" stroke-width="2.4"/>
+            <line x1="29" y1="27" x2="35" y2="33" stroke="#f5b727" stroke-width="4" stroke-linecap="round"/>
           </svg>
         </div>
-        <div class="card-catch">スタンプをぺたっ！じぶんだけのずかんをつくろう</div>
-        <div class="card-foot">
-          <span style="font-size:0.75rem;color:#5a534d;">理科・生活</span>
-          <a href="https://masshironamashiro-png.github.io/petattokansatsu-zukan/" target="_blank" rel="noopener noreferrer" class="direct-play-link" onclick="event.stopPropagation();">すぐあそぶ →</a>
-        </div>
-      </button>
+        <p class="catch-copy">スタンプをぺたっ！じぶんだけのずかんをつくろう</p>
+        <a href="https://masshironamashiro-png.github.io/petattokansatsu-zukan/" target="_blank" rel="noopener noreferrer" class="play-btn">
+          あそんでみる！
+        </a>
+      </article>
 
-      <button type="button" class="game-card" data-key="kukuzan">
-        <span class="sticker sticker-wip">つくりちゅう</span>
-        <div class="card-banner banner-math">
+      <!-- 2. 九九斬（青＋定規パーツ小物） -->
+      <article class="desk-card" data-card="kukuzan">
+        <svg class="desk-prop prop-ruler" width="66" height="16" viewBox="0 0 66 16" aria-hidden="true">
+          <rect x="1" y="1" width="64" height="14" rx="3" fill="#ffe79e" stroke="#2b2623" stroke-width="2"/>
+          <line x1="12" y1="2" x2="12" y2="7" stroke="#2b2623" stroke-width="1.8"/>
+          <line x1="22" y1="2" x2="22" y2="5" stroke="#2b2623" stroke-width="1.6"/>
+          <line x1="32" y1="2" x2="32" y2="7" stroke="#2b2623" stroke-width="1.8"/>
+          <line x1="42" y1="2" x2="42" y2="5" stroke="#2b2623" stroke-width="1.6"/>
+          <line x1="52" y1="2" x2="52" y2="7" stroke="#2b2623" stroke-width="1.8"/>
+        </svg>
+        <div class="card-top-row">
+          <span class="badge badge-wip">つくりちゅう</span>
+        </div>
+        <div class="banner banner-math">
           <span>九九斬</span>
-          <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
-            <line x1="9" y1="31" x2="31" y2="9" stroke="#fffdf8" stroke-width="5" stroke-linecap="round"/>
-            <polygon points="31,6 33,12 39,12 34,15 36,21 31,17 26,21 28,15 23,12 29,12" fill="#f5b727"/>
+          <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+            <polygon points="24,5 27,12 34,12 28,16 30,23 24,19 18,23 20,16 14,12 21,12" fill="#ffe79e" stroke="#2b2623" stroke-width="2"/>
+            <line x1="9" y1="31" x2="29" y2="11" stroke="#fffdf8" stroke-width="4.5" stroke-linecap="round"/>
           </svg>
         </div>
-        <div class="card-catch">かけ算の剣で敵をたおせ！おはなしもかわるよ</div>
-        <div class="card-foot">
-          <span style="font-size:0.75rem;color:#5a534d;">算数</span>
-        </div>
-      </button>
+        <p class="catch-copy">かけ算の剣で敵をたおせ！おはなしもかわるよ</p>
+        <p class="wip-note">ましろとおすみが剣のわざやストーリーをくふうちゅう！</p>
+      </article>
 
-      <button type="button" class="game-card" data-key="slime">
-        <span class="sticker sticker-wip">つくりちゅう</span>
-        <div class="card-banner banner-other">
+      <!-- 3. 前置詞スライム（紫＋矢印シール小物） -->
+      <article class="desk-card" data-card="slime">
+        <svg class="desk-prop prop-arrow" width="38" height="18" viewBox="0 0 38 18" aria-hidden="true">
+          <rect x="2" y="2" width="34" height="14" rx="5" fill="#e5d7f7" stroke="#2b2623" stroke-width="2"/>
+          <path d="M9 9 H26 M21 5 L26 9 L21 13" fill="none" stroke="#2b2623" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="card-top-row">
+          <span class="badge badge-wip">つくりちゅう</span>
+        </div>
+        <div class="banner banner-other">
           <span>前置詞<br />スライム</span>
-          <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
-            <path d="M8 29 C8 17, 15 11, 20 11 C25 11, 32 17, 32 29 C32 33, 8 33, 8 29 Z" fill="#fffdf8" stroke="#2b2623" stroke-width="2.5"/>
+          <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M8 29 C8 17, 15 12, 20 12 C25 12, 32 17, 32 29 C32 33, 8 33, 8 29 Z" fill="#fffdf8" stroke="#2b2623" stroke-width="2.5"/>
+            <circle cx="16" cy="24" r="2" fill="#2b2623"/>
+            <circle cx="24" cy="24" r="2" fill="#2b2623"/>
           </svg>
         </div>
-        <div class="card-catch">ことばのボタンでスライムをジャンプ＆ダッシュ！</div>
-        <div class="card-foot">
-          <span style="font-size:0.75rem;color:#5a534d;">英語</span>
-        </div>
-      </button>
+        <p class="catch-copy">ことばのボタンでスライムをジャンプ＆ダッシュ！</p>
+        <p class="wip-note">「in」や「on」のうごきをたのしく体感できるコースを作成ちゅう！</p>
+      </article>
 
-      <button type="button" class="game-card" data-key="dokusho">
-        <span class="sticker sticker-wip">つくりちゅう</span>
-        <div class="card-banner banner-reading">
+      <!-- 4. 読書×そだてるゲーム（赤＋しおりタグ小物） -->
+      <article class="desk-card" data-card="dokusho">
+        <svg class="desk-prop prop-ribbon" width="22" height="24" viewBox="0 0 22 24" aria-hidden="true">
+          <path d="M3 2 H19 V21 L11 16 L3 21 Z" fill="#f9d6d5" stroke="#2b2623" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+        <div class="card-top-row">
+          <span class="badge badge-wip">つくりちゅう</span>
+        </div>
+        <div class="banner banner-reading">
           <span>よんで<br />そだてる</span>
-          <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
-            <rect x="8" y="10" width="24" height="20" rx="4" fill="#fffdf8" stroke="#2b2623" stroke-width="2.5"/>
+          <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="7" y="10" width="26" height="20" rx="4" fill="#fffdf8" stroke="#2b2623" stroke-width="2.5"/>
             <line x1="20" y1="10" x2="20" y2="30" stroke="#2b2623" stroke-width="2.5"/>
           </svg>
         </div>
-        <div class="card-catch">本をよむとキャラがしんか！どんな姿になるかな？</div>
-        <div class="card-foot">
-          <span style="font-size:0.75rem;color:#5a534d;">読書・国語</span>
-        </div>
-      </button>
-    </section>
-
-    <!-- プレビュー枠（PCは右、スマホは選択カードの直下に移動） -->
-    <aside class="preview-panel" id="previewPanel" aria-live="polite">
-      <div class="preview-screen" id="previewScreen">
-        <div id="previewBadge" style="font-size:0.82rem;font-weight:900;padding:2px 10px;border-radius:99px;border:2px solid #2b2623;background:#fffdf8;">理科・生活</div>
-        <h2 class="preview-title" id="previewTitle">ぺたっとかんさつ図鑑</h2>
-        <p class="preview-line" id="previewLine">スタンプを押すだけで、生きものや植物のきろくがかんたんに作れるよ！</p>
-      </div>
-      <a href="https://masshironamashiro-png.github.io/petattokansatsu-zukan/" target="_blank" rel="noopener noreferrer" class="preview-action action-go" id="previewAction">
-        あそんでみる！
-      </a>
-    </aside>
-  </main>
+        <p class="catch-copy">本をよむとキャラがしんか！どんな姿になるかな？</p>
+        <p class="wip-note">よんだ本のジャンルや、よんだときのきもちで姿が変わるよ！</p>
+      </article>
+    </main>
+  </div>
 
   <script>
     (function () {
-      var items = {
-        kankatsu: {
-          subject: '理科・生活',
-          title: 'ぺたっとかんさつ図鑑',
-          line: 'スタンプを押すだけで、生きものや植物のきろくがかんたんに作れるよ！',
-          bg: '#e3f4ec',
-          label: 'あそんでみる！',
-          url: 'https://masshironamashiro-png.github.io/petattokansatsu-zukan/',
-          isGo: true
-        },
-        kukuzan: {
-          subject: '算数',
-          title: '九九斬',
-          line: '「ましろ：剣のえふぇくと、どれがカッコいい？」「おすみ：九九のテンポもだいじだね！」（つくりちゅう）',
-          bg: '#e3effa',
-          label: 'ただいま ましろとおすみが つくりちゅう！',
-          url: '',
-          isGo: false
-        },
-        slime: {
-          subject: '英語',
-          title: '前置詞スライム',
-          line: '「ましろ：inやonのびょーんって動き、たのしいね！」「おすみ：コースを工夫中だよ」（つくりちゅう）',
-          bg: '#eee6f8',
-          label: 'ただいま ましろとおすみが つくりちゅう！',
-          url: '',
-          isGo: false
-        },
-        dokusho: {
-          subject: '読書・国語',
-          title: '読書×そだてるゲーム',
-          line: '「ましろ：どんな本をよむと、どんな色になるかな？」「おすみ：いっしょに読む時間もたのしみ」（つくりちゅう）',
-          bg: '#fbe6e5',
-          label: 'ただいま ましろとおすみが つくりちゅう！',
-          url: '',
-          isGo: false
-        }
-      };
+      var cards = document.querySelectorAll('.desk-card');
+      var recommendBtn = document.getElementById('recommendBtn');
+      var postBtn = document.getElementById('postBtn');
 
-      var keys = ['kankatsu', 'kukuzan', 'slime', 'dokusho'];
-      var cardsArea = document.getElementById('cardsArea');
-      var cards = document.querySelectorAll('.game-card');
-      var previewPanel = document.getElementById('previewPanel');
-      var previewScreen = document.getElementById('previewScreen');
-      var previewBadge = document.getElementById('previewBadge');
-      var previewTitle = document.getElementById('previewTitle');
-      var previewLine = document.getElementById('previewLine');
-      var previewAction = document.getElementById('previewAction');
-
-      function placePreviewForViewport(card) {
-        if (window.innerWidth <= 860 && card) {
-          card.insertAdjacentElement('afterend', previewPanel);
-        } else {
-          var board = document.querySelector('.desk-board');
-          if (previewPanel.parentElement !== board) {
-            board.appendChild(previewPanel);
-          }
-        }
-      }
-
-      function renderPreview(key, shouldMove) {
-        var data = items[key];
-        if (!data) return;
-
-        var activeCard = null;
+      function pickCard(index) {
         for (var i = 0; i < cards.length; i++) {
-          if (cards[i].getAttribute('data-key') === key) {
-            cards[i].classList.add('is-selected');
-            activeCard = cards[i];
-          } else {
-            cards[i].classList.remove('is-selected');
-          }
+          cards[i].classList.remove('picked');
         }
-
-        if (shouldMove) {
-          placePreviewForViewport(activeCard);
-        }
-
-        previewScreen.style.background = data.bg;
-        previewBadge.textContent = data.subject;
-        previewTitle.textContent = data.title;
-        previewLine.textContent = data.line;
-        previewAction.textContent = data.label;
-
-        if (data.isGo && data.url) {
-          previewAction.setAttribute('href', data.url);
-          previewAction.setAttribute('target', '_blank');
-          previewAction.setAttribute('rel', 'noopener noreferrer');
-          previewAction.className = 'preview-action action-go';
-        } else {
-          previewAction.removeAttribute('href');
-          previewAction.removeAttribute('target');
-          previewAction.removeAttribute('rel');
-          previewAction.className = 'preview-action action-wip';
-        }
+        var target = cards[index];
+        if (!target) return;
+        target.classList.add('picked');
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
 
-      for (var j = 0; j < cards.length; j++) {
-        (function (card) {
-          card.addEventListener('click', function () {
-            renderPreview(card.getAttribute('data-key'), true);
-          });
-        })(cards[j]);
-      }
-
-      document.getElementById('randomPickBtn').addEventListener('click', function () {
-        var idx = Math.floor(Math.random() * keys.length);
-        renderPreview(keys[idx], true);
+      recommendBtn.addEventListener('click', function () {
+        var idx = Math.floor(Math.random() * cards.length);
+        pickCard(idx);
       });
 
-      var letterLink = document.getElementById('letterPostLink');
-      letterLink.addEventListener('click', function (e) {
-        if (letterLink.getAttribute('href') === '#') {
+      postBtn.addEventListener('click', function (e) {
+        if (postBtn.getAttribute('href') === '#') {
           e.preventDefault();
-          alert('ましろとおすみへのおてがみポストは、ただいまじゅんびちゅうです！');
+          alert(
+            'ましろとおすみへのおてがみポスト\n\n' +
+            'こんなことをおしえてね！\n' +
+            '・あそんでみておもしろかったところ\n' +
+            '・みつけた裏ワザやじぶんの工夫\n' +
+            '・こんなあそびやゲームがあったらいいな！\n\n' +
+            '（※ポストのうけつけフォームはただいまじゅんびちゅうです）'
+          );
         }
       });
-
-      window.addEventListener('resize', function () {
-        var current = document.querySelector('.game-card.is-selected') || cards[0];
-        placePreviewForViewport(current);
-      });
-
-      renderPreview('kankatsu', true);
     })();
   </script>
 </body>

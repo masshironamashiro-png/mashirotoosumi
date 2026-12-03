@@ -40,7 +40,7 @@
           transparent 48px
         ),
         linear-gradient(180deg, var(--desk-light) 0%, var(--desk-dark) 100%);
-      padding: 14px 16px 48px;
+      padding: 14px 14px 48px;
     }
 
     .wrap {
@@ -53,7 +53,7 @@
       background: rgba(255, 253, 248, 0.96);
       border: 3px solid var(--ink);
       border-radius: 22px;
-      padding: 12px 16px;
+      padding: 12px 14px;
       box-shadow: 0 5px 0 var(--ink);
       margin-bottom: 16px;
     }
@@ -62,13 +62,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
 
@@ -77,20 +77,20 @@
     }
 
     .brand-title {
-      font-size: clamp(1.1rem, 2.8vw, 1.45rem);
+      font-size: clamp(1.05rem, 3.2vw, 1.45rem);
       font-weight: 900;
       line-height: 1.15;
+      white-space: nowrap;
     }
 
     .brand-sub {
       display: block;
-      font-size: clamp(0.66rem, 1.9vw, 0.78rem);
+      font-size: clamp(0.58rem, 2.25vw, 0.78rem);
       font-weight: 700;
       color: #5b544e;
       margin-top: 3px;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      letter-spacing: -0.02em;
     }
 
     .adult-link {
@@ -98,9 +98,9 @@
       color: var(--ink);
       background: #efe7d6;
       border: 2.5px solid var(--ink);
-      border-radius: 13px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
+      border-radius: 12px;
+      padding: 5px 10px;
+      font-size: clamp(0.7rem, 2.2vw, 0.78rem);
       font-weight: 900;
       box-shadow: 0 3px 0 var(--ink);
       white-space: nowrap;
@@ -167,7 +167,7 @@
       background: var(--card-bg);
       border: 3.5px solid var(--ink);
       border-radius: 22px;
-      padding: 14px 14px 16px;
+      padding: 14px 14px 15px;
       position: relative;
       box-shadow: 0 6px 0 var(--ink);
       display: flex;
@@ -184,7 +184,6 @@
       transform: translateY(-2px);
     }
 
-    /* 「つくりちゅう」カードは少し落ち着いたトーンにしてメリハリをつける */
     .desk-card.is-wip {
       background: #f5f0e6;
       border-color: #4d4640;
@@ -196,19 +195,11 @@
       filter: saturate(0.72) brightness(0.96);
     }
 
-    .desk-card.is-wip .play-btn-wip {
-      background: #e5dfd2;
-      color: #554f49;
-      box-shadow: 0 3px 0 #4d4640;
-    }
-
-    /* 選択中カード */
     .desk-card.selected {
       outline: 3.5px solid var(--ink);
       transform: translateY(-2px);
     }
 
-    /* 「きょうのおすすめ」に選ばれたときの強い色変化 */
     .desk-card.recommended {
       background: #fff3b0;
       border: 4px solid var(--ink);
@@ -236,7 +227,6 @@
       display: inline-block;
     }
 
-    /* 工作テープ風飾り */
     .desk-card::before {
       content: "";
       position: absolute;
@@ -314,36 +304,31 @@
       line-height: 1.42;
     }
 
-    .card-cta {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
+    /* カード側の「プレビューを見る」サブボタン（プレビュー枠の「あそんでみる！」とサイズ差をつける） */
+    .card-preview-hint {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      align-self: flex-end;
       font-family: 'Zen Maru Gothic', sans-serif;
-      font-size: 1.02rem;
+      font-size: 0.8rem;
       font-weight: 900;
-      padding: 9px 12px;
-      border-radius: 14px;
-      border: 2.5px solid var(--ink);
-      background: var(--yellow);
+      padding: 5px 11px;
+      border-radius: 11px;
+      border: 2px solid var(--ink);
+      background: #fff6d1;
       color: var(--ink);
-      box-shadow: 0 4px 0 var(--ink);
       margin-top: auto;
-      transition: transform 0.1s ease, background 0.15s ease;
     }
 
-    .card-cta:hover {
-      transform: translateY(-1px);
-      background: #ffd15c;
+    .desk-card.is-wip .card-preview-hint {
+      background: #e6e0d3;
+      color: #554f49;
+      border-color: #4d4640;
     }
 
-    .play-btn-wip {
-      font-size: 0.84rem;
-      padding: 8px 10px;
-      cursor: pointer;
-    }
-
-    /* プレビュー枠（画像・動画・ミニ演出を表示する場所） */
+    /* プレビュー枠（こちらに大きな「あそんでみる！」ボタンを配置） */
     .preview-box {
       background: var(--card-bg);
       border: 4px solid var(--ink);
@@ -359,7 +344,7 @@
       border-radius: 18px;
       padding: 14px;
       background: #e3f4ec;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       text-align: center;
     }
 
@@ -403,19 +388,28 @@
       text-align: center;
       text-decoration: none;
       font-family: 'Zen Maru Gothic', sans-serif;
-      font-size: 1.12rem;
+      font-size: 1.2rem;
       font-weight: 900;
-      padding: 12px 16px;
-      border-radius: 16px;
-      border: 3px solid var(--ink);
-      box-shadow: 0 4px 0 var(--ink);
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 3.5px solid var(--ink);
+      box-shadow: 0 5px 0 var(--ink);
       background: var(--yellow);
       color: var(--ink);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .preview-go-btn:hover:not(.is-disabled) {
+      transform: translateY(-2px);
+      background: #ffd15c;
     }
 
     .preview-go-btn.is-disabled {
+      font-size: 1rem;
+      padding: 12px 14px;
       background: #e8e2d5;
       color: #5c5650;
+      box-shadow: 0 3px 0 #6e6760;
       cursor: default;
     }
 
@@ -439,7 +433,7 @@
       }
       .preview-box {
         position: static;
-        margin: 4px 0 10px;
+        margin: 4px 0 12px;
       }
     }
   </style>
@@ -451,14 +445,12 @@
       <div class="top-row">
         <div class="brand">
           <!-- 枠なしの白うさぎ＆黒うさぎアイコン -->
-          <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink:0;">
-            <!-- 白うさぎ -->
+          <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink:0;">
             <ellipse cx="14" cy="14" rx="4" ry="11.5" transform="rotate(-10 14 14)" fill="#ffffff" stroke="#2b2623" stroke-width="2.3"/>
             <ellipse cx="23" cy="14" rx="4" ry="11.5" transform="rotate(8 23 14)" fill="#ffffff" stroke="#2b2623" stroke-width="2.3"/>
             <circle cx="19" cy="35" r="11" fill="#ffffff" stroke="#2b2623" stroke-width="2.5"/>
             <circle cx="16.5" cy="34" r="1.6" fill="#2b2623"/>
             <circle cx="21.5" cy="34" r="1.6" fill="#2b2623"/>
-            <!-- 黒うさぎ -->
             <ellipse cx="41" cy="14" rx="4" ry="11.5" transform="rotate(-8 41 14)" fill="#2b2623" stroke="#2b2623" stroke-width="2.3"/>
             <ellipse cx="50" cy="14" rx="4" ry="11.5" transform="rotate(10 50 14)" fill="#2b2623" stroke="#2b2623" stroke-width="2.3"/>
             <circle cx="45" cy="35" r="11" fill="#2b2623" stroke="#2b2623" stroke-width="2.5"/>
@@ -513,9 +505,7 @@
             </svg>
           </div>
           <p class="catch-copy">スタンプをぺたっ！じぶんだけのずかんをつくろう</p>
-          <a href="https://masshironamashiro-png.github.io/petattokansatsu-zukan/" target="_blank" rel="noopener noreferrer" class="card-cta" onclick="event.stopPropagation();">
-            あそんでみる！
-          </a>
+          <span class="card-preview-hint">プレビューを見る ↓</span>
         </div>
 
         <!-- 2. 九九斬（つくりちゅう・青） -->
@@ -540,7 +530,7 @@
             </svg>
           </div>
           <p class="catch-copy">かけ算の剣で敵をたおせ！おはなしもかわるよ</p>
-          <span class="card-cta play-btn-wip">プレビューを見る</span>
+          <span class="card-preview-hint">プレビューを見る ↓</span>
         </div>
 
         <!-- 3. 前置詞スライム（つくりちゅう・紫） -->
@@ -562,7 +552,7 @@
             </svg>
           </div>
           <p class="catch-copy">ことばのボタンでスライムをジャンプ＆ダッシュ！</p>
-          <span class="card-cta play-btn-wip">プレビューを見る</span>
+          <span class="card-preview-hint">プレビューを見る ↓</span>
         </div>
 
         <!-- 4. 読書×そだてるゲーム（つくりちゅう・赤） -->
@@ -582,16 +572,16 @@
             </svg>
           </div>
           <p class="catch-copy">本をよむとキャラがしんか！どんな姿になるかな？</p>
-          <span class="card-cta play-btn-wip">プレビューを見る</span>
+          <span class="card-preview-hint">プレビューを見る ↓</span>
         </div>
       </section>
 
-      <!-- プレビュー枠（画像・動画・ミニ演出を表示） -->
+      <!-- プレビュー枠 -->
       <aside class="preview-box" id="previewBox" aria-live="polite">
         <div class="preview-stage" id="previewStage">
           <div class="preview-media-wrap" id="previewMedia"></div>
           <h2 class="preview-name" id="previewName">ぺたっとかんさつ図鑑</h2>
-          <p class="preview-short" id="previewShort">スタンプをぺたっ！じぶんだけのずかんをつくろう</p>
+          <p class="preview-short" id="previewShort">スタンプを選んでぺたっ！かんさつ記録がすぐできるよ。</p>
         </div>
         <a href="https://masshironamashiro-png.github.io/petattokansatsu-zukan/" target="_blank" rel="noopener noreferrer" class="preview-go-btn" id="previewGoBtn">
           あそんでみる！
@@ -602,12 +592,6 @@
 
   <script>
     (function () {
-      /*
-        後から画像や動画を追加したいときは、下の imageUrl か videoUrl にパスを書いてください！
-        例:
-        imageUrl: 'assets/kankatsu-preview.gif'
-        videoUrl: 'assets/kukuzan-demo.mp4'
-      */
       var previewData = {
         kankatsu: {
           name: 'ぺたっとかんさつ図鑑',
@@ -697,7 +681,7 @@
         }
       }
 
-      function showPreview(key, isRecommended, shouldScroll) {
+      function showPreview(key, isRecommended, scrollTarget) {
         var info = previewData[key];
         if (!info) return;
 
@@ -741,7 +725,9 @@
           previewGoBtn.className = 'preview-go-btn is-disabled';
         }
 
-        if (shouldScroll && activeCard) {
+        if (scrollTarget === 'preview') {
+          previewBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else if (scrollTarget === 'card' && activeCard) {
           activeCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
       }
@@ -749,7 +735,7 @@
       for (var j = 0; j < cards.length; j++) {
         (function (card) {
           card.addEventListener('click', function () {
-            showPreview(card.getAttribute('data-key'), false, false);
+            showPreview(card.getAttribute('data-key'), false, 'preview');
           });
         })(cards[j]);
       }
@@ -757,7 +743,7 @@
       recommendBtn.addEventListener('click', function () {
         var keys = Object.keys(previewData);
         var pickedKey = keys[Math.floor(Math.random() * keys.length)];
-        showPreview(pickedKey, true, true);
+        showPreview(pickedKey, true, 'card');
       });
 
       postBtn.addEventListener('click', function (e) {
@@ -779,7 +765,7 @@
         movePreviewIfMobile(current);
       });
 
-      showPreview('kankatsu', false, false);
+      showPreview('kankatsu', false, null);
     })();
   </script>
 </body>

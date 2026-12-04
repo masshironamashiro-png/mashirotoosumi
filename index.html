@@ -184,7 +184,6 @@
       transform: translateY(-2px);
     }
 
-    /* 「つくりちゅう」カードは少し落ち着いたトーンにしてメリハリをつける */
     .desk-card.is-wip {
       background: #f5f0e6;
       border-color: #4d4640;
@@ -285,7 +284,7 @@
       padding: 12px 14px;
       color: #fff;
       font-weight: 900;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       line-height: 1.25;
       display: flex;
       align-items: center;
@@ -533,12 +532,52 @@
           <span class="card-preview-hint">プレビューを見る ↓</span>
         </div>
 
-        <!-- 3. 前置詞スライム（つくりちゅう・紫） -->
-        <div class="desk-card is-wip" data-key="slime">
+        <!-- 3. モジダマしぃ〜（あそべるもの・紫） -->
+        <div class="desk-card" data-key="mozidama">
           <svg class="desk-prop prop-arrow" width="38" height="18" viewBox="0 0 38 18" aria-hidden="true">
             <rect x="2" y="2" width="34" height="14" rx="5" fill="#e5d7f7" stroke="#2b2623" stroke-width="2"/>
-            <path d="M9 9 H26 M21 5 L26 9 L21 13" fill="none" stroke="#2b2623" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="9" r="3" fill="#2b2623"/>
+            <circle cx="25" cy="9" r="3" fill="#2b2623"/>
           </svg>
+          <div class="card-top-row">
+            <span class="badge badge-play">あそべるよ！</span>
+            <span class="rec-ribbon">きょうのおすすめ！</span>
+          </div>
+          <div class="banner banner-other">
+            <span>モジダマ<br />しぃ〜</span>
+            <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="21" r="12" fill="#fffdf8" stroke="#2b2623" stroke-width="2.5"/>
+              <circle cx="16" cy="20" r="2" fill="#2b2623"/>
+              <circle cx="24" cy="20" r="2" fill="#2b2623"/>
+              <path d="M17 25 Q20 28 23 25" fill="none" stroke="#2b2623" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="catch-copy">ごはんをあげて「しぃ」をそだてよう！バトルや合体も！</p>
+          <span class="card-preview-hint">プレビューを見る ↓</span>
+        </div>
+
+        <!-- 4. ひみつの図書室（あそべるもの・赤） -->
+        <div class="desk-card" data-key="shisho">
+          <svg class="desk-prop prop-ribbon" width="22" height="24" viewBox="0 0 22 24" aria-hidden="true">
+            <path d="M3 2 H19 V21 L11 16 L3 21 Z" fill="#f9d6d5" stroke="#2b2623" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+          <div class="card-top-row">
+            <span class="badge badge-play">あそべるよ！</span>
+            <span class="rec-ribbon">きょうのおすすめ！</span>
+          </div>
+          <div class="banner banner-reading">
+            <span>ひみつの<br />図書室</span>
+            <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="7" y="10" width="26" height="20" rx="4" fill="#fffdf8" stroke="#2b2623" stroke-width="2.5"/>
+              <line x1="20" y1="10" x2="20" y2="30" stroke="#2b2623" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <p class="catch-copy">じぶんだけの司書とおしゃべり！感想文のもとづくりも</p>
+          <span class="card-preview-hint">プレビューを見る ↓</span>
+        </div>
+
+        <!-- 5. 前置詞スライム（つくりちゅう・紫） -->
+        <div class="desk-card is-wip" data-key="slime">
           <div class="card-top-row">
             <span class="badge badge-wip">つくりちゅう</span>
             <span class="rec-ribbon">きょうのおすすめ！</span>
@@ -555,11 +594,8 @@
           <span class="card-preview-hint">プレビューを見る ↓</span>
         </div>
 
-        <!-- 4. 読書×そだてるゲーム（つくりちゅう・赤） -->
+        <!-- 6. 読書×そだてるゲーム（つくりちゅう・赤） -->
         <div class="desk-card is-wip" data-key="dokusho">
-          <svg class="desk-prop prop-ribbon" width="22" height="24" viewBox="0 0 22 24" aria-hidden="true">
-            <path d="M3 2 H19 V21 L11 16 L3 21 Z" fill="#f9d6d5" stroke="#2b2623" stroke-width="2.2" stroke-linejoin="round"/>
-          </svg>
           <div class="card-top-row">
             <span class="badge badge-wip">つくりちゅう</span>
             <span class="rec-ribbon">きょうのおすすめ！</span>
@@ -592,6 +628,12 @@
 
   <script>
     (function () {
+      /*
+        スクショ・GIF・動画を載せたいときは、各アプリの imageUrl か videoUrl にパスを書いてください！
+        例:
+        imageUrl: 'assets/mozidama.gif'
+        videoUrl: 'assets/shisho-demo.mp4'
+      */
       var previewData = {
         kankatsu: {
           name: 'ぺたっとかんさつ図鑑',
@@ -623,6 +665,41 @@
               <polygon points="82,14 86,24 96,24 88,30 91,40 82,34 73,40 76,30 68,24 78,24" fill="#f5b727" stroke="#2b2623" stroke-width="2.2"/>
               <line x1="26" y1="72" x2="88" y2="20" stroke="#3b7ec2" stroke-width="8" stroke-linecap="round"/>
               <line x1="26" y1="72" x2="88" y2="20" stroke="#2b2623" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`
+        },
+        mozidama: {
+          name: 'モジダマしぃ〜',
+          short: 'よみかたを入力してごはんをあげよう！進化・バトル・合体も楽しめるよ。',
+          bg: '#eee6f8',
+          imageUrl: '',
+          videoUrl: '',
+          url: 'https://masshironamashiro-png.github.io/mozidama-shii/',
+          goLabel: 'あそんでみる！',
+          canPlay: true,
+          fallbackSvg: `
+            <svg class="anim-float" width="120" height="90" viewBox="0 0 120 90">
+              <circle cx="60" cy="46" r="24" fill="#fffdf8" stroke="#2b2623" stroke-width="3"/>
+              <circle cx="52" cy="44" r="3.5" fill="#2b2623"/>
+              <circle cx="68" cy="44" r="3.5" fill="#2b2623"/>
+              <path d="M54 53 Q60 58 66 53" fill="none" stroke="#2b2623" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="86" y="18" width="20" height="20" rx="5" fill="#ffe79e" stroke="#2b2623" stroke-width="2.2"/>
+            </svg>`
+        },
+        shisho: {
+          name: 'ひみつの図書室',
+          short: '司書とおしゃべりしながら読書のきろく＆感想文のもとをつくろう！',
+          bg: '#fbe6e5',
+          imageUrl: '',
+          videoUrl: '',
+          url: 'https://masshironamashiro-png.github.io/shisho-dokusho/',
+          goLabel: 'あそんでみる！',
+          canPlay: true,
+          fallbackSvg: `
+            <svg class="anim-float" width="120" height="90" viewBox="0 0 120 90">
+              <rect x="24" y="24" width="72" height="46" rx="7" fill="#fffdf8" stroke="#2b2623" stroke-width="3"/>
+              <line x1="60" y1="24" x2="60" y2="70" stroke="#2b2623" stroke-width="3"/>
+              <circle cx="42" cy="46" r="7" fill="#f9d6d5" stroke="#2b2623" stroke-width="2"/>
+              <circle cx="78" cy="46" r="7" fill="#ffe79e" stroke="#2b2623" stroke-width="2"/>
             </svg>`
         },
         slime: {

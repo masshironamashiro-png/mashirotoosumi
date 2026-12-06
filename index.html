@@ -13,10 +13,11 @@
       --desk-dark: #cfa068;
       --ink: #2b2623;
       --card-bg: #fffdf8;
-      --col-science: #3b946e;
-      --col-math: #3b7ec2;
-      --col-other: #7d5ba6;
-      --col-reading: #d9534f;
+      --col-japanese: #d9534f; /* 国語：赤 */
+      --col-math: #3b7ec2;     /* 算数：青 */
+      --col-science: #3b946e;  /* 理科：緑 */
+      --col-social: #e5a51a;   /* 社会：黄色 */
+      --col-other: #7d5ba6;    /* その他：紫 */
       --yellow: #f5b727;
     }
 
@@ -49,7 +50,7 @@
       margin: 0 auto;
     }
 
-    /* 上部ステータスバー（重なり防止のため折り返し＆配置を整理） */
+    /* 上部ステータスバー */
     .top-bar {
       background: rgba(255, 253, 248, 0.96);
       border: 3px solid var(--ink);
@@ -201,7 +202,7 @@
       box-shadow: 0 4px 0 var(--ink);
     }
 
-    /* 横スクロールレーン（Switchホーム風） */
+    /* 横スクロールレーン */
     .shelf-wrap {
       position: relative;
       margin: 0 -14px 14px;
@@ -263,10 +264,11 @@
       box-shadow: 0 11px 0 var(--ink);
     }
 
-    .soft-card.theme-science.is-active { border-color: var(--col-science); box-shadow: 0 0 0 3px var(--col-science), 0 11px 0 var(--ink); }
-    .soft-card.theme-math.is-active    { border-color: var(--col-math);    box-shadow: 0 0 0 3px var(--col-math),    0 11px 0 var(--ink); }
-    .soft-card.theme-other.is-active   { border-color: var(--col-other);   box-shadow: 0 0 0 3px var(--col-other),   0 11px 0 var(--ink); }
-    .soft-card.theme-reading.is-active { border-color: var(--col-reading); box-shadow: 0 0 0 3px var(--col-reading), 0 11px 0 var(--ink); }
+    .soft-card.theme-japanese.is-active { border-color: var(--col-japanese); box-shadow: 0 0 0 3px var(--col-japanese), 0 11px 0 var(--ink); }
+    .soft-card.theme-math.is-active     { border-color: var(--col-math);     box-shadow: 0 0 0 3px var(--col-math),     0 11px 0 var(--ink); }
+    .soft-card.theme-science.is-active  { border-color: var(--col-science);  box-shadow: 0 0 0 3px var(--col-science),  0 11px 0 var(--ink); }
+    .soft-card.theme-social.is-active   { border-color: var(--col-social);   box-shadow: 0 0 0 3px var(--col-social),   0 11px 0 var(--ink); }
+    .soft-card.theme-other.is-active    { border-color: var(--col-other);    box-shadow: 0 0 0 3px var(--col-other),    0 11px 0 var(--ink); }
 
     .thumb-frame {
       width: 100%;
@@ -278,10 +280,11 @@
       background: #faf6ee;
     }
 
-    .soft-card.theme-science .thumb-frame { border-color: var(--col-science); }
-    .soft-card.theme-math .thumb-frame    { border-color: var(--col-math); }
-    .soft-card.theme-other .thumb-frame   { border-color: var(--col-other); }
-    .soft-card.theme-reading .thumb-frame { border-color: var(--col-reading); }
+    .soft-card.theme-japanese .thumb-frame { border-color: var(--col-japanese); }
+    .soft-card.theme-math .thumb-frame     { border-color: var(--col-math); }
+    .soft-card.theme-science .thumb-frame  { border-color: var(--col-science); }
+    .soft-card.theme-social .thumb-frame   { border-color: var(--col-social); }
+    .soft-card.theme-other .thumb-frame    { border-color: var(--col-other); }
 
     .thumb-frame svg,
     .thumb-frame img,
@@ -528,10 +531,11 @@
       opacity: 0.9;
     }
 
-    .grid-tile.theme-science { border-color: var(--col-science); }
-    .grid-tile.theme-math    { border-color: var(--col-math); }
-    .grid-tile.theme-other   { border-color: var(--col-other); }
-    .grid-tile.theme-reading { border-color: var(--col-reading); }
+    .grid-tile.theme-japanese { border-color: var(--col-japanese); }
+    .grid-tile.theme-math     { border-color: var(--col-math); }
+    .grid-tile.theme-science  { border-color: var(--col-science); }
+    .grid-tile.theme-social   { border-color: var(--col-social); }
+    .grid-tile.theme-other    { border-color: var(--col-other); }
 
     .move-row {
       display: none;
@@ -751,6 +755,14 @@
 
   <script>
     (function () {
+      /*
+        教科カラー:
+        japanese = 赤（国語）
+        math     = 青（算数）
+        science  = 緑（理科）
+        social   = 黄色（社会）
+        other    = 紫（その他）
+      */
       var APPS = [
         {
           id: 'kankatsu',
@@ -758,7 +770,7 @@
           short: 'スタンプをぺたっ！じぶんだけのずかんをつくろう',
           previewText: 'スタンプをえらんでぺたっとはるだけ！生きものや植物のきろくがかんたんにできるよ。',
           theme: 'science',
-          colorOrder: 1,
+          colorOrder: 3,
           isWip: false,
           url: 'https://masshironamashiro-png.github.io/petattokansatsu-zukan/',
           imageUrl: '',
@@ -795,24 +807,45 @@
             </svg>`
         },
         {
+          id: 'todohuken',
+          title: 'リズムで日本地図！都道府県ビート！',
+          short: '全32曲！リズムに合わせて都道府県をタップしよう',
+          previewText: '全32曲収録！リズムに合わせて都道府県ボタンをタップ！県庁所在地・特産品・名所もまなべるよ。',
+          theme: 'social',
+          colorOrder: 4,
+          isWip: false,
+          url: 'https://masshironamashiro-png.github.io/todohuken-hihihi/',
+          imageUrl: '',
+          videoUrl: '',
+          artSvg: `
+            <svg viewBox="0 0 240 180" aria-hidden="true">
+              <rect width="240" height="180" fill="#fdf3d2"/>
+              <path d="M58 62 L84 44 L106 58 L134 78 L178 106 L166 126 L126 106 L94 94 L66 84 Z" fill="#e5a51a" stroke="#2b2623" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="176" cy="48" r="18" fill="#fffdf8" stroke="#2b2623" stroke-width="3"/>
+              <path d="M172 54 V40 L185 37 V51" fill="none" stroke="#2b2623" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="169" cy="54" r="4" fill="#2b2623"/>
+              <circle cx="182" cy="51" r="4" fill="#2b2623"/>
+            </svg>`
+        },
+        {
           id: 'mozidama',
           title: 'モジダマしぃ〜',
           short: '漢字ごはんで「しぃ」をそだてよう！バトルや合体も！',
           previewText: 'よみかたを入力して漢字ごはんをあげよう！進化のちがいや図鑑集め、バトルや合体も楽しめるよ。',
-          theme: 'other',
-          colorOrder: 3,
+          theme: 'japanese',
+          colorOrder: 1,
           isWip: false,
           url: 'https://masshironamashiro-png.github.io/mozidama-shii/',
           imageUrl: '',
           videoUrl: '',
           artSvg: `
             <svg viewBox="0 0 240 180" aria-hidden="true">
-              <rect width="240" height="180" fill="#eee6f8"/>
+              <rect width="240" height="180" fill="#fbe6e5"/>
               <circle cx="116" cy="96" r="46" fill="#fffdf8" stroke="#2b2623" stroke-width="3.5"/>
               <circle cx="100" cy="90" r="5" fill="#2b2623"/>
               <circle cx="132" cy="90" r="5" fill="#2b2623"/>
               <path d="M106 108 Q116 117 126 108" fill="none" stroke="#2b2623" stroke-width="3.5" stroke-linecap="round"/>
-              <rect x="164" y="34" width="42" height="42" rx="10" fill="#ffe79e" stroke="#2b2623" stroke-width="3"/>
+              <rect x="164" y="34" width="42" height="42" rx="10" fill="#f9c6c4" stroke="#2b2623" stroke-width="3"/>
             </svg>`
         },
         {
@@ -820,8 +853,8 @@
           title: 'ひみつの図書室',
           short: 'じぶんだけの司書とおしゃべり！感想文のもとづくりも',
           previewText: 'カスタマイズできる司書とお話しながら読書記録！質問に答えるだけで感想文のもとができるよ。',
-          theme: 'reading',
-          colorOrder: 4,
+          theme: 'japanese',
+          colorOrder: 1,
           isWip: false,
           url: 'https://masshironamashiro-png.github.io/shisho-dokusho/',
           imageUrl: '',
@@ -836,12 +869,32 @@
             </svg>`
         },
         {
+          id: 'myworld',
+          title: 'マイワールド-じぶんだけの秘密の場所-',
+          short: 'すきなものを記録して飾ろう！家具もキャラも作れるよ',
+          previewText: '作品・研究・楽しい記憶を記録してマイワールドにかざろう！模様替えや家具・キャラの自作もOK！',
+          theme: 'other',
+          colorOrder: 5,
+          isWip: false,
+          url: 'https://masshironamashiro-png.github.io/myworld/',
+          imageUrl: '',
+          videoUrl: '',
+          artSvg: `
+            <svg viewBox="0 0 240 180" aria-hidden="true">
+              <rect width="240" height="180" fill="#eee6f8"/>
+              <polygon points="120,28 46,84 194,84" fill="#7d5ba6" stroke="#2b2623" stroke-width="3.5" stroke-linejoin="round"/>
+              <rect x="62" y="84" width="116" height="64" rx="8" fill="#fffdf8" stroke="#2b2623" stroke-width="3.5"/>
+              <circle cx="102" cy="116" r="12" fill="#f9d6d5" stroke="#2b2623" stroke-width="2.5"/>
+              <rect x="132" y="106" width="28" height="22" rx="5" fill="#ffe79e" stroke="#2b2623" stroke-width="2.5"/>
+            </svg>`
+        },
+        {
           id: 'slime',
           title: '前置詞スライム',
           short: 'ことばのボタンでスライムをジャンプ＆ダッシュ！',
           previewText: '「in」「on」「over」などのボタンでスライムを動かそう！ただいま制作ちゅう。',
           theme: 'other',
-          colorOrder: 3,
+          colorOrder: 5,
           isWip: true,
           url: '',
           imageUrl: '',
@@ -860,8 +913,8 @@
           title: 'よんでそだてる',
           short: '本をよむとキャラがしんか！どんな姿になるかな？',
           previewText: '読んだ本のジャンルや、一緒に読むときのきもちでキャラの姿や色がかわるよ！ただいま制作ちゅう。',
-          theme: 'reading',
-          colorOrder: 4,
+          theme: 'japanese',
+          colorOrder: 1,
           isWip: true,
           url: '',
           imageUrl: '',

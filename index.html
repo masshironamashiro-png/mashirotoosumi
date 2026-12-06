@@ -34,35 +34,33 @@
       background-image:
         repeating-linear-gradient(
           90deg,
-          rgba(255, 255, 255, 0.08) 0px,
-          rgba(255, 255, 255, 0.08) 2px,
+          rgba(255, 255, 255, 0.07) 0px,
+          rgba(255, 255, 255, 0.07) 2px,
           transparent 2px,
           transparent 48px
         ),
         linear-gradient(180deg, var(--desk-light) 0%, var(--desk-dark) 100%);
-      padding: 14px 14px 48px;
+      padding: 12px 14px 36px;
+      overflow-x: hidden;
     }
 
-    .wrap {
-      max-width: 1040px;
+    .app-shell {
+      max-width: 1120px;
       margin: 0 auto;
     }
 
-    /* 上部バー */
+    /* 上部ステータスバー */
     .top-bar {
       background: rgba(255, 253, 248, 0.96);
       border: 3px solid var(--ink);
       border-radius: 22px;
-      padding: 12px 14px;
+      padding: 10px 14px;
       box-shadow: 0 5px 0 var(--ink);
-      margin-bottom: 16px;
-    }
-
-    .top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .brand {
@@ -72,12 +70,12 @@
       min-width: 0;
     }
 
-    .brand-text-group {
+    .brand-text {
       min-width: 0;
     }
 
     .brand-title {
-      font-size: clamp(1.05rem, 3.2vw, 1.45rem);
+      font-size: clamp(1.05rem, 3vw, 1.42rem);
       font-weight: 900;
       line-height: 1.15;
       white-space: nowrap;
@@ -85,747 +83,1224 @@
 
     .brand-sub {
       display: block;
-      font-size: clamp(0.58rem, 2.25vw, 0.78rem);
+      font-size: clamp(0.58rem, 2.2vw, 0.76rem);
       font-weight: 700;
       color: #5b544e;
-      margin-top: 3px;
+      margin-top: 2px;
       white-space: nowrap;
       letter-spacing: -0.02em;
     }
 
-    .adult-link {
-      text-decoration: none;
-      color: var(--ink);
-      background: #efe7d6;
-      border: 2.5px solid var(--ink);
-      border-radius: 12px;
-      padding: 5px 10px;
-      font-size: clamp(0.7rem, 2.2vw, 0.78rem);
-      font-weight: 900;
-      box-shadow: 0 3px 0 var(--ink);
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: transform 0.1s ease, background 0.15s ease;
-    }
-
-    .adult-link:hover {
-      transform: translateY(-1px);
-      background: #fff3cf;
-    }
-
-    .sub-actions {
+    .top-controls {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 2px dashed #dfd5c5;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    .sub-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .pill-btn {
       text-decoration: none;
       font-family: 'Zen Maru Gothic', sans-serif;
       color: var(--ink);
       background: #fffdf8;
       border: 2.5px solid var(--ink);
-      border-radius: 14px;
-      padding: 7px 14px;
-      font-size: 0.84rem;
+      border-radius: 13px;
+      padding: 5px 10px;
+      font-size: clamp(0.7rem, 2vw, 0.78rem);
       font-weight: 900;
       box-shadow: 0 3px 0 var(--ink);
       cursor: pointer;
+      white-space: nowrap;
       transition: transform 0.1s ease, background 0.15s ease;
     }
 
-    .sub-btn:hover {
+    .pill-btn:hover {
       transform: translateY(-1px);
-      background: #fff5d6;
+      background: #fff4d1;
     }
 
-    .sub-btn.recommend {
-      background: var(--yellow);
+    .pill-btn.muted {
+      background: #e9e3d7;
+      color: #6b645d;
     }
 
-    /* 机の上のメインエリア */
-    .desk-board {
-      display: grid;
-      grid-template-columns: 1.15fr 0.95fr;
-      gap: 20px;
-      align-items: start;
+    .pill-btn.adult {
+      background: #efe7d6;
     }
 
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    /* 選択中タイトルの吹き出しエリア */
+    .focus-header {
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-bottom: 10px;
+      padding: 0 8px;
+    }
+
+    .focus-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .state-chip {
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 99px;
+      border: 2px solid var(--ink);
+      background: #c5f5de;
+    }
+
+    .state-chip.wip {
+      background: #e9e2d2;
+      color: #554f49;
+    }
+
+    .rec-chip {
+      display: none;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 99px;
+      border: 2px solid var(--ink);
+      background: #ff6b57;
+      color: #fff;
+    }
+
+    .rec-chip.show {
+      display: inline-block;
+    }
+
+    .focus-title {
+      display: inline-block;
+      background: var(--card-bg);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 4px 18px;
+      font-size: clamp(1.15rem, 3.6vw, 1.55rem);
+      font-weight: 900;
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    /* 横スクロールレーン（Switchホーム風） */
+    .shelf-wrap {
+      position: relative;
+      margin: 0 -14px 14px;
+      padding: 14px 28px 20px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .shelf-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .shelf-track {
+      display: flex;
+      align-items: flex-start;
       gap: 18px;
+      width: max-content;
+      padding-right: 48px;
     }
 
-    .desk-card {
+    /* ソフトジャケットカード */
+    .soft-card {
+      width: clamp(176px, 44vw, 224px);
+      flex-shrink: 0;
+      scroll-snap-align: center;
       background: var(--card-bg);
       border: 3.5px solid var(--ink);
       border-radius: 22px;
-      padding: 14px 14px 15px;
-      position: relative;
+      padding: 10px;
       box-shadow: 0 6px 0 var(--ink);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
       cursor: pointer;
-      text-align: left;
-      font-family: 'Zen Maru Gothic', sans-serif;
-      color: var(--ink);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.18s ease;
+      position: relative;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
-    .desk-card:hover {
-      transform: translateY(-2px);
-    }
-
-    .desk-card.is-wip {
-      background: #f5f0e6;
-      border-color: #4d4640;
-      box-shadow: 0 4px 0 #4d4640;
-      opacity: 0.92;
-    }
-
-    .desk-card.is-wip .banner {
-      filter: saturate(0.72) brightness(0.96);
-    }
-
-    .desk-card.selected {
-      outline: 3.5px solid var(--ink);
-      transform: translateY(-2px);
-    }
-
-    .desk-card.recommended {
-      background: #fff3b0;
-      border: 4px solid var(--ink);
-      box-shadow: 0 9px 0 var(--ink);
-      transform: translateY(-4px);
-      opacity: 1;
-    }
-
-    .desk-card.recommended .banner {
-      filter: none;
-    }
-
-    .rec-ribbon {
-      display: none;
-      background: #ff6b57;
-      color: #fff;
-      border: 2px solid var(--ink);
-      border-radius: 99px;
-      padding: 2px 9px;
-      font-size: 0.72rem;
-      font-weight: 900;
-    }
-
-    .desk-card.recommended .rec-ribbon {
-      display: inline-block;
-    }
-
-    .desk-card::before {
+    .soft-card::before {
       content: "";
       position: absolute;
-      top: -9px;
-      left: 24px;
-      width: 52px;
-      height: 14px;
-      background: rgba(255, 246, 196, 0.94);
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 44px;
+      height: 12px;
+      background: rgba(255, 246, 196, 0.92);
       border: 1.5px solid rgba(43, 38, 35, 0.35);
       border-radius: 3px;
-      transform: rotate(-3deg);
+      z-index: 3;
     }
 
-    .desk-prop {
-      position: absolute;
-      pointer-events: none;
-      z-index: 2;
-    }
-    .prop-pin    { top: -8px; right: 18px; }
-    .prop-ruler  { bottom: -8px; left: 16px; transform: rotate(-2deg); }
-    .prop-arrow  { top: -9px; right: 16px; transform: rotate(4deg); }
-    .prop-ribbon { top: -8px; right: 20px; }
-
-    .card-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      min-height: 24px;
+    .soft-card.is-wip {
+      background: #f4efe4;
+      opacity: 0.9;
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 900;
-      padding: 2px 10px;
-      border-radius: 99px;
-      border: 2px solid var(--ink);
+    .soft-card.is-active {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 11px 0 var(--ink);
     }
 
-    .badge-play {
-      background: #c5f5de;
-      color: var(--ink);
-    }
+    .soft-card.theme-science.is-active { border-color: var(--col-science); box-shadow: 0 0 0 3px var(--col-science), 0 11px 0 var(--ink); }
+    .soft-card.theme-math.is-active    { border-color: var(--col-math);    box-shadow: 0 0 0 3px var(--col-math),    0 11px 0 var(--ink); }
+    .soft-card.theme-other.is-active   { border-color: var(--col-other);   box-shadow: 0 0 0 3px var(--col-other),   0 11px 0 var(--ink); }
+    .soft-card.theme-reading.is-active { border-color: var(--col-reading); box-shadow: 0 0 0 3px var(--col-reading), 0 11px 0 var(--ink); }
 
-    .badge-wip {
-      background: #e9e2d2;
-      color: #554f49;
-      border-color: #4d4640;
-    }
-
-    .banner {
-      border: 2.5px solid var(--ink);
+    .thumb-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
       border-radius: 15px;
-      padding: 12px 14px;
-      color: #fff;
-      font-weight: 900;
-      font-size: 1.12rem;
-      line-height: 1.25;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      width: 100%;
-    }
-
-    .banner-science { background: var(--col-science); }
-    .banner-math    { background: var(--col-math); }
-    .banner-other   { background: var(--col-other); }
-    .banner-reading { background: var(--col-reading); }
-
-    .catch-copy {
-      font-size: 0.9rem;
-      font-weight: 900;
-      line-height: 1.42;
-    }
-
-    .card-preview-hint {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      align-self: flex-end;
-      font-family: 'Zen Maru Gothic', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 900;
-      padding: 5px 11px;
-      border-radius: 11px;
-      border: 2px solid var(--ink);
-      background: #fff6d1;
-      color: var(--ink);
-      margin-top: auto;
-    }
-
-    .desk-card.is-wip .card-preview-hint {
-      background: #e6e0d3;
-      color: #554f49;
-      border-color: #4d4640;
-    }
-
-    /* プレビュー枠 */
-    .preview-box {
-      background: var(--card-bg);
-      border: 4px solid var(--ink);
-      border-radius: 24px;
-      padding: 16px;
-      box-shadow: 0 8px 0 var(--ink);
-      position: sticky;
-      top: 14px;
-    }
-
-    .preview-stage {
-      border: 3px solid var(--ink);
-      border-radius: 18px;
-      padding: 14px;
-      background: #e3f4ec;
-      margin-bottom: 14px;
-      text-align: center;
-    }
-
-    .preview-media-wrap {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 12px;
       border: 2.5px solid var(--ink);
-      background: #fffdf8;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
       position: relative;
+      background: #faf6ee;
     }
 
-    .preview-media-wrap img,
-    .preview-media-wrap video {
+    .soft-card.theme-science .thumb-frame { border-color: var(--col-science); }
+    .soft-card.theme-math .thumb-frame    { border-color: var(--col-math); }
+    .soft-card.theme-other .thumb-frame   { border-color: var(--col-other); }
+    .soft-card.theme-reading .thumb-frame { border-color: var(--col-reading); }
+
+    .thumb-frame svg,
+    .thumb-frame img,
+    .thumb-frame video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .preview-name {
-      font-size: 1.25rem;
+    .fav-mark {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 99px;
+      padding: 1px 7px;
+      font-size: 0.72rem;
       font-weight: 900;
-      margin-bottom: 4px;
+      z-index: 2;
+      display: none;
     }
 
-    .preview-short {
-      font-size: 0.9rem;
+    .soft-card.is-fav .fav-mark {
+      display: inline-block;
+    }
+
+    .card-mini-label {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-sub-hint {
+      font-size: 0.7rem;
       font-weight: 700;
+      color: #635c55;
+      margin-top: 2px;
+    }
+
+    /* 選択中カードの下に出る説明＆即起動バー */
+    .active-bar {
+      background: rgba(255, 253, 248, 0.96);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      padding: 14px 16px;
+      box-shadow: 0 6px 0 var(--ink);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .active-desc-wrap {
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .active-desc {
+      font-size: 0.95rem;
+      font-weight: 900;
       line-height: 1.45;
     }
 
-    .preview-go-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
+    .active-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .preview-open-btn {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 900;
+      padding: 10px 14px;
+      border-radius: 15px;
+      border: 2.5px solid var(--ink);
+      background: #efe7d6;
+      color: var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .go-play-btn {
+      display: inline-block;
       text-decoration: none;
       font-family: 'Zen Maru Gothic', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.12rem;
       font-weight: 900;
-      padding: 14px 16px;
-      border-radius: 18px;
-      border: 3.5px solid var(--ink);
-      box-shadow: 0 5px 0 var(--ink);
+      padding: 11px 22px;
+      border-radius: 16px;
+      border: 3px solid var(--ink);
       background: var(--yellow);
       color: var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+      cursor: pointer;
       transition: transform 0.1s ease, background 0.15s ease;
     }
 
-    .preview-go-btn:hover:not(.is-disabled) {
+    .go-play-btn:hover:not(.disabled) {
       transform: translateY(-2px);
       background: #ffd15c;
     }
 
-    .preview-go-btn.is-disabled {
-      font-size: 1rem;
-      padding: 12px 14px;
-      background: #e8e2d5;
-      color: #5c5650;
-      box-shadow: 0 3px 0 #6e6760;
+    .go-play-btn.disabled {
+      background: #e7e1d4;
+      color: #625b54;
+      font-size: 0.92rem;
       cursor: default;
     }
 
-    @keyframes floatSoft {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+    /* 下部丸型アイコンドック（Switchホーム風） */
+    .dock-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      padding-top: 4px;
     }
 
-    .anim-float {
-      animation: floatSoft 2.2s ease-in-out infinite;
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: 'Zen Maru Gothic', sans-serif;
+      cursor: pointer;
     }
 
-    @media (max-width: 860px) {
-      .desk-board {
-        display: block;
-      }
-      .cards-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-      }
-      .preview-box {
-        position: static;
-        margin: 4px 0 12px;
-      }
+    .dock-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 99px;
+      background: var(--card-bg);
+      border: 3px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .dock-item:hover .dock-circle {
+      transform: translateY(-2px);
+      background: #fff4cf;
+    }
+
+    .dock-circle.is-on {
+      background: var(--yellow);
+    }
+
+    .dock-label {
+      font-size: 0.74rem;
+      font-weight: 900;
+      background: rgba(255, 253, 248, 0.88);
+      padding: 1px 8px;
+      border-radius: 99px;
+      border: 1.5px solid var(--ink);
+    }
+
+    /* 「すべてみる」グリッド画面 */
+    .all-grid-panel {
+      display: none;
+      background: rgba(255, 253, 248, 0.96);
+      border: 3.5px solid var(--ink);
+      border-radius: 24px;
+      padding: 18px 16px 24px;
+      box-shadow: 0 7px 0 var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .all-grid-panel.open {
+      display: block;
+    }
+
+    .grid-top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #dfd5c5;
+    }
+
+    .sort-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .sort-btn {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: #fffdf8;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .sort-btn.active {
+      background: var(--yellow);
+    }
+
+    .all-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-tile {
+      background: var(--card-bg);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 4px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    .grid-tile.is-wip {
+      background: #f4efe4;
+      opacity: 0.9;
+    }
+
+    .grid-tile.theme-science { border-color: var(--col-science); }
+    .grid-tile.theme-math    { border-color: var(--col-math); }
+    .grid-tile.theme-other   { border-color: var(--col-other); }
+    .grid-tile.theme-reading { border-color: var(--col-reading); }
+
+    .move-row {
+      display: none;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .all-grid-panel.reorder-mode .move-row {
+      display: flex;
+    }
+
+    .move-btn {
+      flex: 1;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 4px 0;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      background: #fff3cf;
+      cursor: pointer;
+    }
+
+    /* プレビューモーダル */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 38, 35, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card-bg);
+      border: 4px solid var(--ink);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 10px 0 var(--ink);
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 99px;
+      border: 2.5px solid var(--ink);
+      background: #efe7d6;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .modal-screen {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      border: 3px solid var(--ink);
+      overflow: hidden;
+      background: #faf6ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0 12px;
+    }
+
+    .modal-screen img,
+    .modal-screen video,
+    .modal-screen svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .modal-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 14px;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <!-- 上部バー -->
+  <div class="app-shell">
+    <!-- 上部ステータスバー -->
     <header class="top-bar">
-      <div class="top-row">
-        <div class="brand">
-          <!-- 枠なしの白うさぎ＆黒うさぎアイコン -->
-          <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink:0;">
-            <ellipse cx="14" cy="14" rx="4" ry="11.5" transform="rotate(-10 14 14)" fill="#ffffff" stroke="#2b2623" stroke-width="2.3"/>
-            <ellipse cx="23" cy="14" rx="4" ry="11.5" transform="rotate(8 23 14)" fill="#ffffff" stroke="#2b2623" stroke-width="2.3"/>
-            <circle cx="19" cy="35" r="11" fill="#ffffff" stroke="#2b2623" stroke-width="2.5"/>
-            <circle cx="16.5" cy="34" r="1.6" fill="#2b2623"/>
-            <circle cx="21.5" cy="34" r="1.6" fill="#2b2623"/>
-            <ellipse cx="41" cy="14" rx="4" ry="11.5" transform="rotate(-8 41 14)" fill="#2b2623" stroke="#2b2623" stroke-width="2.3"/>
-            <ellipse cx="50" cy="14" rx="4" ry="11.5" transform="rotate(10 50 14)" fill="#2b2623" stroke="#2b2623" stroke-width="2.3"/>
-            <circle cx="45" cy="35" r="11" fill="#2b2623" stroke="#2b2623" stroke-width="2.5"/>
-            <circle cx="42.5" cy="34" r="1.6" fill="#ffffff"/>
-            <circle cx="47.5" cy="34" r="1.6" fill="#ffffff"/>
-          </svg>
-          <div class="brand-text-group">
-            <span class="brand-title">ましろとおすみ</span>
-            <span class="brand-sub">小学生のまなびアプリ・ゲーム工房</span>
-          </div>
+      <div class="brand">
+        <!-- 枠なしの白うさぎ＆黒うさぎアイコン -->
+        <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true" style="flex-shrink:0;">
+          <ellipse cx="14" cy="14" rx="4" ry="11.5" transform="rotate(-10 14 14)" fill="#ffffff" stroke="#2b2623" stroke-width="2.3"/>
+          <ellipse cx="23" cy="14" rx="4" ry="11.5" transform="rotate(8 23 14)" fill="#ffffff" stroke="#2b2623" stroke-width="2.3"/>
+          <circle cx="19" cy="35" r="11" fill="#ffffff" stroke="#2b2623" stroke-width="2.5"/>
+          <circle cx="16.5" cy="34" r="1.6" fill="#2b2623"/>
+          <circle cx="21.5" cy="34" r="1.6" fill="#2b2623"/>
+          <ellipse cx="41" cy="14" rx="4" ry="11.5" transform="rotate(-8 41 14)" fill="#2b2623" stroke="#2b2623" stroke-width="2.3"/>
+          <ellipse cx="50" cy="14" rx="4" ry="11.5" transform="rotate(10 50 14)" fill="#2b2623" stroke="#2b2623" stroke-width="2.3"/>
+          <circle cx="45" cy="35" r="11" fill="#2b2623" stroke="#2b2623" stroke-width="2.5"/>
+          <circle cx="42.5" cy="34" r="1.6" fill="#ffffff"/>
+          <circle cx="47.5" cy="34" r="1.6" fill="#ffffff"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">ましろとおすみ</span>
+          <span class="brand-sub">小学生のまなびアプリ・ゲーム工房</span>
         </div>
-
-        <a href="for-adults.html" class="adult-link">おとな・せんせいへ</a>
       </div>
 
-      <div class="sub-actions">
-        <button type="button" class="sub-btn recommend" id="recommendBtn">
-          <span>きょうのおすすめ</span>
-        </button>
-
-        <!-- ※フォーム作成後、下の href="#" を実際のURLに書き換えてください -->
-        <a href="#" class="sub-btn" id="postBtn">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="8" width="18" height="13" rx="2" fill="#fffdf8" stroke="#2b2623" stroke-width="2.2"/>
-            <path d="M7 8 V5 A5 5 0 0 1 17 5 V8" fill="none" stroke="#2b2623" stroke-width="2.2"/>
-            <line x1="8" y1="13" x2="16" y2="13" stroke="#2b2623" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span>おてがみポスト</span>
-        </a>
+      <div class="top-controls">
+        <button type="button" class="pill-btn" id="soundToggleBtn">♪ おと：ON</button>
+        <a href="for-adults.html" class="pill-btn adult">おとな・せんせいへ</a>
       </div>
     </header>
 
-    <!-- 机の上のメインエリア -->
-    <main class="desk-board" id="deskBoard">
-      <section class="cards-grid" id="cardsGrid">
-        <!-- 1. ぺたっとかんさつ図鑑（あそべるもの・緑） -->
-        <div class="desk-card selected" data-key="kankatsu">
-          <svg class="desk-prop prop-pin" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="8" fill="#c5f5de" stroke="#2b2623" stroke-width="2.4"/>
-            <circle cx="10" cy="10" r="2.2" fill="#ffffff"/>
-          </svg>
-          <div class="card-top-row">
-            <span class="badge badge-play">あそべるよ！</span>
-            <span class="rec-ribbon">きょうのおすすめ！</span>
-          </div>
-          <div class="banner banner-science">
-            <span>ぺたっと<br />かんさつ図鑑</span>
-            <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M8 27 C7 16, 17 8, 29 9 C29 21, 20 29, 8 27 Z" fill="#c5f5de" stroke="#2b2623" stroke-width="2.4"/>
-              <circle cx="24" cy="22" r="7" fill="#fffdf8" stroke="#2b2623" stroke-width="2.4"/>
-              <line x1="29" y1="27" x2="35" y2="33" stroke="#f5b727" stroke-width="4" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <p class="catch-copy">スタンプをぺたっ！じぶんだけのずかんをつくろう</p>
-          <span class="card-preview-hint">プレビューを見る ↓</span>
-        </div>
+    <!-- 選択中カードの吹き出しタイトル -->
+    <div class="focus-header">
+      <div class="focus-badge-row">
+        <span class="state-chip" id="focusStateChip">あそべるよ！</span>
+        <span class="rec-chip" id="focusRecChip">きょうのおすすめ！</span>
+      </div>
+      <h1 class="focus-title" id="focusTitle">ぺたっとかんさつ図鑑</h1>
+    </div>
 
-        <!-- 2. 九九斬（あそべるもの・青） -->
-        <div class="desk-card" data-key="kukuzan">
-          <svg class="desk-prop prop-ruler" width="66" height="16" viewBox="0 0 66 16" aria-hidden="true">
-            <rect x="1" y="1" width="64" height="14" rx="3" fill="#ffe79e" stroke="#2b2623" stroke-width="2"/>
-            <line x1="12" y1="2" x2="12" y2="7" stroke="#2b2623" stroke-width="1.8"/>
-            <line x1="22" y1="2" x2="22" y2="5" stroke="#2b2623" stroke-width="1.6"/>
-            <line x1="32" y1="2" x2="32" y2="7" stroke="#2b2623" stroke-width="1.8"/>
-            <line x1="42" y1="2" x2="42" y2="5" stroke="#2b2623" stroke-width="1.6"/>
-            <line x1="52" y1="2" x2="52" y2="7" stroke="#2b2623" stroke-width="1.8"/>
-          </svg>
-          <div class="card-top-row">
-            <span class="badge badge-play">あそべるよ！</span>
-            <span class="rec-ribbon">きょうのおすすめ！</span>
-          </div>
-          <div class="banner banner-math">
-            <span>九九斬</span>
-            <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
-              <polygon points="24,5 27,12 34,12 28,16 30,23 24,19 18,23 20,16 14,12 21,12" fill="#ffe79e" stroke="#2b2623" stroke-width="2"/>
-              <line x1="9" y1="31" x2="29" y2="11" stroke="#fffdf8" stroke-width="4.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <p class="catch-copy">かけ算の剣で敵をたおせ！おはなしもかわるよ</p>
-          <span class="card-preview-hint">プレビューを見る ↓</span>
-        </div>
+    <!-- メインの横スクロールレーン -->
+    <section class="shelf-wrap" id="shelfWrap" aria-label="あそびの棚">
+      <div class="shelf-track" id="shelfTrack"></div>
+    </section>
 
-        <!-- 3. モジダマしぃ〜（あそべるもの・紫） -->
-        <div class="desk-card" data-key="mozidama">
-          <svg class="desk-prop prop-arrow" width="38" height="18" viewBox="0 0 38 18" aria-hidden="true">
-            <rect x="2" y="2" width="34" height="14" rx="5" fill="#e5d7f7" stroke="#2b2623" stroke-width="2"/>
-            <circle cx="12" cy="9" r="3" fill="#2b2623"/>
-            <circle cx="25" cy="9" r="3" fill="#2b2623"/>
-          </svg>
-          <div class="card-top-row">
-            <span class="badge badge-play">あそべるよ！</span>
-            <span class="rec-ribbon">きょうのおすすめ！</span>
-          </div>
-          <div class="banner banner-other">
-            <span>モジダマ<br />しぃ〜</span>
-            <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
-              <circle cx="20" cy="21" r="12" fill="#fffdf8" stroke="#2b2623" stroke-width="2.5"/>
-              <circle cx="16" cy="20" r="2" fill="#2b2623"/>
-              <circle cx="24" cy="20" r="2" fill="#2b2623"/>
-              <path d="M17 25 Q20 28 23 25" fill="none" stroke="#2b2623" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <p class="catch-copy">ごはんをあげて「しぃ」をそだてよう！バトルや合体も！</p>
-          <span class="card-preview-hint">プレビューを見る ↓</span>
-        </div>
-
-        <!-- 4. ひみつの図書室（あそべるもの・赤） -->
-        <div class="desk-card" data-key="shisho">
-          <svg class="desk-prop prop-ribbon" width="22" height="24" viewBox="0 0 22 24" aria-hidden="true">
-            <path d="M3 2 H19 V21 L11 16 L3 21 Z" fill="#f9d6d5" stroke="#2b2623" stroke-width="2.2" stroke-linejoin="round"/>
-          </svg>
-          <div class="card-top-row">
-            <span class="badge badge-play">あそべるよ！</span>
-            <span class="rec-ribbon">きょうのおすすめ！</span>
-          </div>
-          <div class="banner banner-reading">
-            <span>ひみつの<br />図書室</span>
-            <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
-              <rect x="7" y="10" width="26" height="20" rx="4" fill="#fffdf8" stroke="#2b2623" stroke-width="2.5"/>
-              <line x1="20" y1="10" x2="20" y2="30" stroke="#2b2623" stroke-width="2.5"/>
-            </svg>
-          </div>
-          <p class="catch-copy">じぶんだけの司書とおしゃべり！感想文のもとづくりも</p>
-          <span class="card-preview-hint">プレビューを見る ↓</span>
-        </div>
-
-        <!-- 5. 前置詞スライム（つくりちゅう・紫） -->
-        <div class="desk-card is-wip" data-key="slime">
-          <div class="card-top-row">
-            <span class="badge badge-wip">つくりちゅう</span>
-            <span class="rec-ribbon">きょうのおすすめ！</span>
-          </div>
-          <div class="banner banner-other">
-            <span>前置詞<br />スライム</span>
-            <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M8 29 C8 17, 15 12, 20 12 C25 12, 32 17, 32 29 C32 33, 8 33, 8 29 Z" fill="#fffdf8" stroke="#2b2623" stroke-width="2.5"/>
-              <circle cx="16" cy="24" r="2" fill="#2b2623"/>
-              <circle cx="24" cy="24" r="2" fill="#2b2623"/>
-            </svg>
-          </div>
-          <p class="catch-copy">ことばのボタンでスライムをジャンプ＆ダッシュ！</p>
-          <span class="card-preview-hint">プレビューを見る ↓</span>
-        </div>
-
-        <!-- 6. 読書×そだてるゲーム（つくりちゅう・赤） -->
-        <div class="desk-card is-wip" data-key="dokusho">
-          <div class="card-top-row">
-            <span class="badge badge-wip">つくりちゅう</span>
-            <span class="rec-ribbon">きょうのおすすめ！</span>
-          </div>
-          <div class="banner banner-reading">
-            <span>よんで<br />そだてる</span>
-            <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
-              <rect x="7" y="10" width="26" height="20" rx="4" fill="#fffdf8" stroke="#2b2623" stroke-width="2.5"/>
-              <line x1="20" y1="10" x2="20" y2="30" stroke="#2b2623" stroke-width="2.5"/>
-            </svg>
-          </div>
-          <p class="catch-copy">本をよむとキャラがしんか！どんな姿になるかな？</p>
-          <span class="card-preview-hint">プレビューを見る ↓</span>
-        </div>
-      </section>
-
-      <!-- プレビュー枠 -->
-      <aside class="preview-box" id="previewBox" aria-live="polite">
-        <div class="preview-stage" id="previewStage">
-          <div class="preview-media-wrap" id="previewMedia"></div>
-          <h2 class="preview-name" id="previewName">ぺたっとかんさつ図鑑</h2>
-          <p class="preview-short" id="previewShort">スタンプを選んでぺたっ！かんさつ記録がすぐできるよ。</p>
-        </div>
-        <a href="https://masshironamashiro-png.github.io/petattokansatsu-zukan/" target="_blank" rel="noopener noreferrer" class="preview-go-btn" id="previewGoBtn">
+    <!-- 選択中アプリの説明＆あそんでみるボタン -->
+    <section class="active-bar" aria-live="polite">
+      <div class="active-desc-wrap">
+        <p class="active-desc" id="activeDesc">スタンプをぺたっ！じぶんだけのずかんをつくろう</p>
+      </div>
+      <div class="active-actions">
+        <button type="button" class="preview-open-btn" id="openPreviewBtn">プレビュー</button>
+        <a href="https://masshironamashiro-png.github.io/petattokansatsu-zukan/" target="_blank" rel="noopener noreferrer" class="go-play-btn" id="mainPlayBtn">
           あそんでみる！
         </a>
-      </aside>
-    </main>
+      </div>
+    </section>
+
+    <!-- 「すべてみる」グリッド一覧パネル -->
+    <section class="all-grid-panel" id="allGridPanel" aria-label="すべてのあそび一覧">
+      <div class="grid-top-controls">
+        <div class="sort-group">
+          <span style="font-size:0.82rem;font-weight:900;">ならべかた：</span>
+          <button type="button" class="sort-btn active" data-sort="recent">最近あそんだ順</button>
+          <button type="button" class="sort-btn" data-sort="fav">お気に入り順</button>
+          <button type="button" class="sort-btn" data-sort="color">色順</button>
+          <button type="button" class="sort-btn" data-sort="custom">じぶん順</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="sort-btn" id="reorderToggleBtn">じゅんばんを入れかえ</button>
+          <button type="button" class="sort-btn" id="closeGridBtn">とじる ✕</button>
+        </div>
+      </div>
+      <div class="all-cards-grid" id="allCardsGrid"></div>
+    </section>
+
+    <!-- 下部丸アイコンドック -->
+    <nav class="dock-bar" aria-label="メニュー">
+      <button type="button" class="dock-item" id="dockFavBtn">
+        <span class="dock-circle" id="dockFavCircle">★</span>
+        <span class="dock-label">お気に入り</span>
+      </button>
+
+      <button type="button" class="dock-item" id="dockAllBtn">
+        <span class="dock-circle" id="dockAllCircle">田</span>
+        <span class="dock-label">すべてみる</span>
+      </button>
+
+      <button type="button" class="dock-item" id="dockPickBtn">
+        <span class="dock-circle">✦</span>
+        <span class="dock-label">おすすめ</span>
+      </button>
+
+      <!-- ※フォーム作成後、下の href="#" を実際のURLに書き換えてください -->
+      <a href="#" class="dock-item" id="dockPostBtn">
+        <span class="dock-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="8" width="18" height="13" rx="2" fill="#fffdf8" stroke="#2b2623" stroke-width="2.2"/>
+            <path d="M7 8 V5 A5 5 0 0 1 17 5 V8" fill="none" stroke="#2b2623" stroke-width="2.2"/>
+          </svg>
+        </span>
+        <span class="dock-label">おてがみ</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- プレビューモーダル -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="とじる">✕</button>
+      <div class="modal-screen" id="modalScreen"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-text" id="modalText"></p>
+      <a href="#" target="_blank" rel="noopener noreferrer" class="go-play-btn" id="modalPlayBtn" style="width:100%;">
+        あそんでみる！
+      </a>
+    </div>
   </div>
 
   <script>
     (function () {
       /*
-        スクショ・GIF・動画を載せたいときは、各アプリの imageUrl か videoUrl にパスを書いてください！
+        後から画像や動画を追加したいときは、各アプリの imageUrl か videoUrl にパスを書いてください！
         例:
-        imageUrl: 'assets/mozidama.gif'
+        imageUrl: 'assets/mozidama.png'
         videoUrl: 'assets/shisho-demo.mp4'
       */
-      var previewData = {
-        kankatsu: {
-          name: 'ぺたっとかんさつ図鑑',
-          short: 'スタンプを選んでぺたっ！かんさつ記録がすぐできるよ。',
-          bg: '#e3f4ec',
-          imageUrl: '',
-          videoUrl: '',
+      var APPS = [
+        {
+          id: 'kankatsu',
+          title: 'ぺたっとかんさつ図鑑',
+          short: 'スタンプをぺたっ！じぶんだけのずかんをつくろう',
+          previewText: 'スタンプをえらんでぺたっとはるだけ！生きものや植物のきろくがかんたんにできるよ。',
+          theme: 'science',
+          colorOrder: 1,
+          isWip: false,
           url: 'https://masshironamashiro-png.github.io/petattokansatsu-zukan/',
-          goLabel: 'あそんでみる！',
-          canPlay: true,
-          fallbackSvg: `
-            <svg class="anim-float" width="120" height="90" viewBox="0 0 120 90">
-              <rect x="18" y="14" width="84" height="62" rx="10" fill="#f5fbf8" stroke="#2b2623" stroke-width="3"/>
-              <path d="M32 56 C30 34, 52 20, 74 22 C74 42, 54 58, 32 56 Z" fill="#3b946e" stroke="#2b2623" stroke-width="2.5"/>
-              <circle cx="84" cy="46" r="12" fill="#ffe79e" stroke="#2b2623" stroke-width="2.5"/>
-            </svg>`
-        },
-        kukuzan: {
-          name: '九九斬',
-          short: 'かけ算の剣で敵をたおそう！えらぶことばでおはなしもかわるよ。',
-          bg: '#e3effa',
           imageUrl: '',
           videoUrl: '',
+          artSvg: `
+            <svg viewBox="0 0 240 180" aria-hidden="true">
+              <rect width="240" height="180" fill="#e2f4ec"/>
+              <rect x="26" y="24" width="188" height="132" rx="14" fill="#fffdf8" stroke="#2b2623" stroke-width="3.5"/>
+              <path d="M54 124 C50 76, 92 44, 144 48 C144 96, 104 130, 54 124 Z" fill="#3b946e" stroke="#2b2623" stroke-width="3.5"/>
+              <line x1="58" y1="120" x2="126" y2="62" stroke="#fffdf8" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="156" cy="104" r="24" fill="#ffffff" stroke="#2b2623" stroke-width="3.5"/>
+              <line x1="174" y1="122" x2="196" y2="144" stroke="#f5b727" stroke-width="9" stroke-linecap="round"/>
+              <line x1="174" y1="122" x2="196" y2="144" stroke="#2b2623" stroke-width="3" stroke-linecap="round"/>
+            </svg>`
+        },
+        {
+          id: 'kukuzan',
+          title: '九九斬',
+          short: 'かけ算の剣で敵をたおせ！おはなしもかわるよ',
+          previewText: '九九にこたえて剣をふりおろそう！えらぶことばでストーリーや評価もかわるよ。',
+          theme: 'math',
+          colorOrder: 2,
+          isWip: false,
           url: 'https://masshironamashiro-png.github.io/kuku-zan/',
-          goLabel: 'あそんでみる！',
-          canPlay: true,
-          fallbackSvg: `
-            <svg class="anim-float" width="120" height="90" viewBox="0 0 120 90">
-              <polygon points="82,14 86,24 96,24 88,30 91,40 82,34 73,40 76,30 68,24 78,24" fill="#f5b727" stroke="#2b2623" stroke-width="2.2"/>
-              <line x1="26" y1="72" x2="88" y2="20" stroke="#3b7ec2" stroke-width="8" stroke-linecap="round"/>
-              <line x1="26" y1="72" x2="88" y2="20" stroke="#2b2623" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>`
-        },
-        mozidama: {
-          name: 'モジダマしぃ〜',
-          short: 'よみかたを入力してごはんをあげよう！進化・バトル・合体も楽しめるよ。',
-          bg: '#eee6f8',
           imageUrl: '',
           videoUrl: '',
+          artSvg: `
+            <svg viewBox="0 0 240 180" aria-hidden="true">
+              <rect width="240" height="180" fill="#e2effb"/>
+              <polygon points="168,26 176,46 198,46 180,58 186,80 168,66 150,80 156,58 138,46 160,46" fill="#f5b727" stroke="#2b2623" stroke-width="3"/>
+              <line x1="48" y1="142" x2="176" y2="38" stroke="#3b7ec2" stroke-width="12" stroke-linecap="round"/>
+              <line x1="48" y1="142" x2="176" y2="38" stroke="#2b2623" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="52" y1="112" x2="80" y2="138" stroke="#2b2623" stroke-width="6" stroke-linecap="round"/>
+            </svg>`
+        },
+        {
+          id: 'mozidama',
+          title: 'モジダマしぃ〜',
+          short: '漢字ごはんで「しぃ」をそだてよう！バトルや合体も！',
+          previewText: 'よみかたを入力して漢字ごはんをあげよう！進化のちがいや図鑑集め、バトルや合体も楽しめるよ。',
+          theme: 'other',
+          colorOrder: 3,
+          isWip: false,
           url: 'https://masshironamashiro-png.github.io/mozidama-shii/',
-          goLabel: 'あそんでみる！',
-          canPlay: true,
-          fallbackSvg: `
-            <svg class="anim-float" width="120" height="90" viewBox="0 0 120 90">
-              <circle cx="60" cy="46" r="24" fill="#fffdf8" stroke="#2b2623" stroke-width="3"/>
-              <circle cx="52" cy="44" r="3.5" fill="#2b2623"/>
-              <circle cx="68" cy="44" r="3.5" fill="#2b2623"/>
-              <path d="M54 53 Q60 58 66 53" fill="none" stroke="#2b2623" stroke-width="2.5" stroke-linecap="round"/>
-              <rect x="86" y="18" width="20" height="20" rx="5" fill="#ffe79e" stroke="#2b2623" stroke-width="2.2"/>
-            </svg>`
-        },
-        shisho: {
-          name: 'ひみつの図書室',
-          short: '司書とおしゃべりしながら読書のきろく＆感想文のもとをつくろう！',
-          bg: '#fbe6e5',
           imageUrl: '',
           videoUrl: '',
+          artSvg: `
+            <svg viewBox="0 0 240 180" aria-hidden="true">
+              <rect width="240" height="180" fill="#eee6f8"/>
+              <circle cx="116" cy="96" r="46" fill="#fffdf8" stroke="#2b2623" stroke-width="3.5"/>
+              <circle cx="100" cy="90" r="5" fill="#2b2623"/>
+              <circle cx="132" cy="90" r="5" fill="#2b2623"/>
+              <path d="M106 108 Q116 117 126 108" fill="none" stroke="#2b2623" stroke-width="3.5" stroke-linecap="round"/>
+              <rect x="164" y="34" width="42" height="42" rx="10" fill="#ffe79e" stroke="#2b2623" stroke-width="3"/>
+            </svg>`
+        },
+        {
+          id: 'shisho',
+          title: 'ひみつの図書室',
+          short: 'じぶんだけの司書とおしゃべり！感想文のもとづくりも',
+          previewText: 'カスタマイズできる司書とお話しながら読書記録！質問に答えるだけで感想文のもとができるよ。',
+          theme: 'reading',
+          colorOrder: 4,
+          isWip: false,
           url: 'https://masshironamashiro-png.github.io/shisho-dokusho/',
-          goLabel: 'あそんでみる！',
-          canPlay: true,
-          fallbackSvg: `
-            <svg class="anim-float" width="120" height="90" viewBox="0 0 120 90">
-              <rect x="24" y="24" width="72" height="46" rx="7" fill="#fffdf8" stroke="#2b2623" stroke-width="3"/>
-              <line x1="60" y1="24" x2="60" y2="70" stroke="#2b2623" stroke-width="3"/>
-              <circle cx="42" cy="46" r="7" fill="#f9d6d5" stroke="#2b2623" stroke-width="2"/>
-              <circle cx="78" cy="46" r="7" fill="#ffe79e" stroke="#2b2623" stroke-width="2"/>
+          imageUrl: '',
+          videoUrl: '',
+          artSvg: `
+            <svg viewBox="0 0 240 180" aria-hidden="true">
+              <rect width="240" height="180" fill="#fbe6e5"/>
+              <rect x="42" y="42" width="156" height="98" rx="12" fill="#fffdf8" stroke="#2b2623" stroke-width="3.5"/>
+              <line x1="120" y1="42" x2="120" y2="140" stroke="#2b2623" stroke-width="3.5"/>
+              <circle cx="82" cy="86" r="14" fill="#f9d6d5" stroke="#2b2623" stroke-width="2.5"/>
+              <circle cx="158" cy="86" r="14" fill="#ffe79e" stroke="#2b2623" stroke-width="2.5"/>
             </svg>`
         },
-        slime: {
-          name: '前置詞スライム',
+        {
+          id: 'slime',
+          title: '前置詞スライム',
           short: 'ことばのボタンでスライムをジャンプ＆ダッシュ！',
-          bg: '#eee6f8',
+          previewText: '「in」「on」「over」などのボタンでスライムを動かそう！ただいま制作ちゅう。',
+          theme: 'other',
+          colorOrder: 3,
+          isWip: true,
+          url: '',
           imageUrl: '',
           videoUrl: '',
-          url: '',
-          goLabel: 'つくりちゅう！おたのしみに',
-          canPlay: false,
-          fallbackSvg: `
-            <svg class="anim-float" width="120" height="90" viewBox="0 0 120 90">
-              <path d="M34 68 C34 40, 48 28, 60 28 C72 28, 86 40, 86 68 C86 76, 34 76, 34 68 Z" fill="#7d5ba6" stroke="#2b2623" stroke-width="3"/>
-              <circle cx="51" cy="54" r="3.5" fill="#ffffff"/>
-              <circle cx="69" cy="54" r="3.5" fill="#ffffff"/>
+          artSvg: `
+            <svg viewBox="0 0 240 180" aria-hidden="true">
+              <rect width="240" height="180" fill="#eee6f8"/>
+              <path d="M62 134 C62 84, 92 64, 120 64 C148 64, 178 84, 178 134 C178 148, 62 148, 62 134 Z" fill="#7d5ba6" stroke="#2b2623" stroke-width="3.5"/>
+              <circle cx="102" cy="108" r="5" fill="#ffffff"/>
+              <circle cx="138" cy="108" r="5" fill="#ffffff"/>
+              <path d="M88 42 Q120 20 152 42" fill="none" stroke="#f5b727" stroke-width="6" stroke-linecap="round"/>
             </svg>`
         },
-        dokusho: {
-          name: 'よんでそだてる',
-          short: '本をよむとキャラがしんか！ジャンルやきもちで姿が変わるよ。',
-          bg: '#fbe6e5',
+        {
+          id: 'dokusho',
+          title: 'よんでそだてる',
+          short: '本をよむとキャラがしんか！どんな姿になるかな？',
+          previewText: '読んだ本のジャンルや、一緒に読むときのきもちでキャラの姿や色がかわるよ！ただいま制作ちゅう。',
+          theme: 'reading',
+          colorOrder: 4,
+          isWip: true,
+          url: '',
           imageUrl: '',
           videoUrl: '',
-          url: '',
-          goLabel: 'つくりちゅう！おたのしみに',
-          canPlay: false,
-          fallbackSvg: `
-            <svg class="anim-float" width="120" height="90" viewBox="0 0 120 90">
-              <rect x="26" y="58" width="68" height="18" rx="5" fill="#d9534f" stroke="#2b2623" stroke-width="2.5"/>
-              <ellipse cx="60" cy="38" rx="17" ry="22" fill="#fffdf8" stroke="#2b2623" stroke-width="3"/>
-              <circle cx="54" cy="34" r="3" fill="#f5b727"/>
-              <circle cx="67" cy="42" r="3.5" fill="#3b946e"/>
+          artSvg: `
+            <svg viewBox="0 0 240 180" aria-hidden="true">
+              <rect width="240" height="180" fill="#fbe6e5"/>
+              <rect x="54" y="114" width="132" height="32" rx="9" fill="#d9534f" stroke="#2b2623" stroke-width="3"/>
+              <ellipse cx="120" cy="76" rx="34" ry="44" fill="#fffdf8" stroke="#2b2623" stroke-width="3.5"/>
+              <circle cx="108" cy="68" r="6" fill="#f5b727"/>
+              <circle cx="134" cy="84" r="7" fill="#3b946e"/>
             </svg>`
         }
-      };
+      ];
 
-      var cards = document.querySelectorAll('.desk-card');
-      var previewBox = document.getElementById('previewBox');
-      var previewStage = document.getElementById('previewStage');
-      var previewMedia = document.getElementById('previewMedia');
-      var previewName = document.getElementById('previewName');
-      var previewShort = document.getElementById('previewShort');
-      var previewGoBtn = document.getElementById('previewGoBtn');
-      var recommendBtn = document.getElementById('recommendBtn');
-      var postBtn = document.getElementById('postBtn');
+      /* 机の雰囲気になじむ柔らかい効果音（Web Audio API） */
+      var soundEnabled = true;
+      var audioCtx = null;
 
-      function movePreviewIfMobile(card) {
-        if (window.innerWidth <= 860 && card) {
-          card.insertAdjacentElement('afterend', previewBox);
-        } else {
-          var board = document.getElementById('deskBoard');
-          if (previewBox.parentElement !== board) {
-            board.appendChild(previewBox);
+      function playWoodSound(type) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
           }
-        }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          var now = audioCtx.currentTime;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = 'triangle';
+
+          if (type === 'select') {
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(680, now + 0.06);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.075);
+          } else if (type === 'play') {
+            osc.frequency.setValueAtTime(587.33, now);
+            osc.frequency.setValueAtTime(880, now + 0.07);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.19);
+          } else if (type === 'pick') {
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.setValueAtTime(554.37, now + 0.06);
+            osc.frequency.setValueAtTime(659.25, now + 0.12);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.23);
+          }
+        } catch (e) {}
       }
 
-      function showPreview(key, isRecommended, scrollTarget) {
-        var info = previewData[key];
-        if (!info) return;
+      /* 保存データ（最近あそんだ順・お気に入り・じぶん順） */
+      var STORAGE_KEY = 'mashiro_osumi_portal_v1';
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            return {
+              recent: Array.isArray(parsed.recent) ? parsed.recent : [],
+              favs: Array.isArray(parsed.favs) ? parsed.favs : [],
+              customOrder: Array.isArray(parsed.customOrder) ? parsed.customOrder : APPS.map(function (a) { return a.id; })
+            };
+          }
+        } catch (e) {}
+        return {
+          recent: [],
+          favs: [],
+          customOrder: APPS.map(function (a) { return a.id; })
+        };
+      }
 
-        var activeCard = null;
+      var state = loadState();
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function recordPlayed(id) {
+        state.recent = state.recent.filter(function (x) { return x !== id; });
+        state.recent.unshift(id);
+        saveState();
+      }
+
+      function getOrderedApps(mode) {
+        var list = APPS.slice();
+        if (mode === 'color') {
+          list.sort(function (a, b) {
+            if (a.colorOrder !== b.colorOrder) return a.colorOrder - b.colorOrder;
+            return (a.isWip ? 1 : 0) - (b.isWip ? 1 : 0);
+          });
+          return list;
+        }
+        if (mode === 'custom') {
+          list.sort(function (a, b) {
+            var ia = state.customOrder.indexOf(a.id);
+            var ib = state.customOrder.indexOf(b.id);
+            return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+          });
+          return list;
+        }
+        if (mode === 'fav') {
+          list.sort(function (a, b) {
+            var fa = state.favs.indexOf(a.id) !== -1 ? 0 : 1;
+            var fb = state.favs.indexOf(b.id) !== -1 ? 0 : 1;
+            if (fa !== fb) return fa - fb;
+            var ra = state.recent.indexOf(a.id);
+            var rb = state.recent.indexOf(b.id);
+            if (ra !== -1 || rb !== -1) {
+              return (ra === -1 ? 999 : ra) - (rb === -1 ? 999 : rb);
+            }
+            return (a.isWip ? 1 : 0) - (b.isWip ? 1 : 0);
+          });
+          return list;
+        }
+
+        // デフォルト「最近あそんだ順」：お気に入り＆最近あそんだものが先頭へ
+        list.sort(function (a, b) {
+          var fa = state.favs.indexOf(a.id) !== -1 ? 1 : 0;
+          var fb = state.favs.indexOf(b.id) !== -1 ? 1 : 0;
+          var ra = state.recent.indexOf(a.id);
+          var rb = state.recent.indexOf(b.id);
+          var scoreA = fa * 100 + (ra !== -1 ? (50 - ra) : 0) - (a.isWip ? 200 : 0);
+          var scoreB = fb * 100 + (rb !== -1 ? (50 - rb) : 0) - (b.isWip ? 200 : 0);
+          if (scoreA !== scoreB) return scoreB - scoreA;
+          return APPS.indexOf(a) - APPS.indexOf(b);
+        });
+        return list;
+      }
+
+      var currentSort = 'recent';
+      var selectedId = getOrderedApps('recent')[0].id;
+      var recommendedId = null;
+
+      var shelfWrap = document.getElementById('shelfWrap');
+      var shelfTrack = document.getElementById('shelfTrack');
+      var focusTitle = document.getElementById('focusTitle');
+      var focusStateChip = document.getElementById('focusStateChip');
+      var focusRecChip = document.getElementById('focusRecChip');
+      var activeDesc = document.getElementById('activeDesc');
+      var mainPlayBtn = document.getElementById('mainPlayBtn');
+      var dockFavCircle = document.getElementById('dockFavCircle');
+      var allGridPanel = document.getElementById('allGridPanel');
+      var allCardsGrid = document.getElementById('allCardsGrid');
+
+      function renderThumbContent(app) {
+        if (app.videoUrl) {
+          return '<video src="' + app.videoUrl + '" autoplay loop muted playsinline></video>';
+        }
+        if (app.imageUrl) {
+          return '<img src="' + app.imageUrl + '" alt="' + app.title + '" />';
+        }
+        return app.artSvg;
+      }
+
+      function getAppById(id) {
+        for (var i = 0; i < APPS.length; i++) {
+          if (APPS[i].id === id) return APPS[i];
+        }
+        return APPS[0];
+      }
+
+      function updateSelectionUI(scrollCardIntoView) {
+        var app = getAppById(selectedId);
+        var isFav = state.favs.indexOf(app.id) !== -1;
+
+        focusTitle.textContent = app.title;
+        focusStateChip.textContent = app.isWip ? 'つくりちゅう' : 'あそべるよ！';
+        focusStateChip.className = app.isWip ? 'state-chip wip' : 'state-chip';
+        focusRecChip.classList.toggle('show', recommendedId === app.id);
+
+        activeDesc.textContent = app.short;
+        dockFavCircle.classList.toggle('is-on', isFav);
+
+        if (!app.isWip && app.url) {
+          mainPlayBtn.textContent = 'あそんでみる！';
+          mainPlayBtn.setAttribute('href', app.url);
+          mainPlayBtn.setAttribute('target', '_blank');
+          mainPlayBtn.setAttribute('rel', 'noopener noreferrer');
+          mainPlayBtn.className = 'go-play-btn';
+        } else {
+          mainPlayBtn.textContent = 'ただいま つくりちゅう！';
+          mainPlayBtn.removeAttribute('href');
+          mainPlayBtn.removeAttribute('target');
+          mainPlayBtn.removeAttribute('rel');
+          mainPlayBtn.className = 'go-play-btn disabled';
+        }
+
+        var cards = shelfTrack.querySelectorAll('.soft-card');
         for (var i = 0; i < cards.length; i++) {
           var c = cards[i];
-          var match = c.getAttribute('data-key') === key;
-          c.classList.toggle('selected', match);
-          if (isRecommended) {
-            c.classList.toggle('recommended', match);
-          } else {
-            c.classList.remove('recommended');
+          var match = c.getAttribute('data-id') === app.id;
+          c.classList.toggle('is-active', match);
+          c.classList.toggle('is-fav', state.favs.indexOf(c.getAttribute('data-id')) !== -1);
+          if (match && scrollCardIntoView) {
+            c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
           }
-          if (match) activeCard = c;
-        }
-
-        movePreviewIfMobile(activeCard);
-
-        previewStage.style.background = info.bg;
-        previewName.textContent = info.name;
-        previewShort.textContent = info.short;
-
-        if (info.videoUrl) {
-          previewMedia.innerHTML = '<video src="' + info.videoUrl + '" autoplay loop muted playsinline></video>';
-        } else if (info.imageUrl) {
-          previewMedia.innerHTML = '<img src="' + info.imageUrl + '" alt="' + info.name + 'の画面" />';
-        } else {
-          previewMedia.innerHTML = info.fallbackSvg;
-        }
-
-        previewGoBtn.textContent = info.goLabel;
-        if (info.canPlay && info.url) {
-          previewGoBtn.setAttribute('href', info.url);
-          previewGoBtn.setAttribute('target', '_blank');
-          previewGoBtn.setAttribute('rel', 'noopener noreferrer');
-          previewGoBtn.className = 'preview-go-btn';
-        } else {
-          previewGoBtn.removeAttribute('href');
-          previewGoBtn.removeAttribute('target');
-          previewGoBtn.removeAttribute('rel');
-          previewGoBtn.className = 'preview-go-btn is-disabled';
-        }
-
-        if (scrollTarget === 'preview') {
-          previewBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        } else if (scrollTarget === 'card' && activeCard) {
-          activeCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
       }
 
-      for (var j = 0; j < cards.length; j++) {
-        (function (card) {
-          card.addEventListener('click', function () {
-            showPreview(card.getAttribute('data-key'), false, 'preview');
-          });
-        })(cards[j]);
+      function renderShelf() {
+        var ordered = getOrderedApps(currentSort);
+        shelfTrack.innerHTML = '';
+
+        for (var i = 0; i < ordered.length; i++) {
+          (function (app) {
+            var card = document.createElement('div');
+            card.className = 'soft-card theme-' + app.theme + (app.isWip ? ' is-wip' : '') + (app.id === selectedId ? ' is-active' : '') + (state.favs.indexOf(app.id) !== -1 ? ' is-fav' : '');
+            card.setAttribute('data-id', app.id);
+            card.innerHTML =
+              '<span class="fav-mark">★ お気に入り</span>' +
+              '<div class="thumb-frame">' + renderThumbContent(app) + '</div>' +
+              '<div class="card-mini-label">' + app.title + '</div>' +
+              '<div class="card-sub-hint">' + (app.isWip ? 'つくりちゅう' : 'タップでえらぶ') + '</div>';
+
+            card.addEventListener('click', function () {
+              playWoodSound('select');
+              recommendedId = null;
+              selectedId = app.id;
+              updateSelectionUI(true);
+            });
+
+            shelfTrack.appendChild(card);
+          })(ordered[i]);
+        }
+
+        // 右端に「すべてみる」タイルを配置（2枚目のSwitch一覧感覚）
+        var moreTile = document.createElement('div');
+        moreTile.className = 'soft-card';
+        moreTile.style.display = 'flex';
+        moreTile.style.flexDirection = 'column';
+        moreTile.style.justifyContent = 'center';
+        moreTile.style.alignItems = 'center';
+        moreTile.style.minHeight = '196px';
+        moreTile.style.background = '#fff6dc';
+        moreTile.innerHTML =
+          '<div style="font-size:2rem;font-weight:900;line-height:1;margin-bottom:8px;">田</div>' +
+          '<div class="card-mini-label" style="text-align:center;">すべてみる</div>' +
+          '<div class="card-sub-hint" style="text-align:center;">ならべかえもできるよ</div>';
+        moreTile.addEventListener('click', function () {
+          playWoodSound('select');
+          toggleAllGrid(true);
+        });
+        shelfTrack.appendChild(moreTile);
       }
 
-      recommendBtn.addEventListener('click', function () {
-        var keys = Object.keys(previewData);
-        var pickedKey = keys[Math.floor(Math.random() * keys.length)];
-        showPreview(pickedKey, true, 'card');
+      function renderAllGrid() {
+        var ordered = getOrderedApps(currentSort);
+        allCardsGrid.innerHTML = '';
+
+        for (var i = 0; i < ordered.length; i++) {
+          (function (app, idx) {
+            var tile = document.createElement('div');
+            tile.className = 'grid-tile theme-' + app.theme + (app.isWip ? ' is-wip' : '');
+            tile.innerHTML =
+              '<div class="thumb-frame">' + renderThumbContent(app) + '</div>' +
+              '<div style="font-size:0.88rem;font-weight:900;">' + app.title + '</div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">' +
+                '<button type="button" class="sort-btn" data-fav-id="' + app.id + '">' + (state.favs.indexOf(app.id) !== -1 ? '★ 登録中' : '☆ お気に入り') + '</button>' +
+                (!app.isWip && app.url ? '<a href="' + app.url + '" target="_blank" rel="noopener noreferrer" class="go-play-btn" style="font-size:0.78rem;padding:5px 10px;">あそぶ</a>' : '<span style="font-size:0.72rem;color:#625b54;">制作中</span>') +
+              '</div>' +
+              '<div class="move-row">' +
+                '<button type="button" class="move-btn" data-dir="-1">◀ 左へ</button>' +
+                '<button type="button" class="move-btn" data-dir="1">右へ ▶</button>' +
+              '</div>';
+
+            var favBtn = tile.querySelector('[data-fav-id]');
+            favBtn.addEventListener('click', function () {
+              playWoodSound('select');
+              toggleFav(app.id);
+            });
+
+            var playLink = tile.querySelector('a.go-play-btn');
+            if (playLink) {
+              playLink.addEventListener('click', function () {
+                playWoodSound('play');
+                recordPlayed(app.id);
+              });
+            }
+
+            var moveBtns = tile.querySelectorAll('.move-btn');
+            for (var m = 0; m < moveBtns.length; m++) {
+              (function (btn) {
+                btn.addEventListener('click', function () {
+                  var delta = parseInt(btn.getAttribute('data-dir'), 10);
+                  currentSort = 'custom';
+                  syncSortButtons();
+                  var list = getOrderedApps('custom').map(function (x) { return x.id; });
+                  var pos = list.indexOf(app.id);
+                  var targetPos = pos + delta;
+                  if (targetPos >= 0 && targetPos < list.length) {
+                    var temp = list[pos];
+                    list[pos] = list[targetPos];
+                    list[targetPos] = temp;
+                    state.customOrder = list;
+                    saveState();
+                    playWoodSound('select');
+                    renderShelf();
+                    renderAllGrid();
+                  }
+                });
+              })(moveBtns[m]);
+            }
+
+            allCardsGrid.appendChild(tile);
+          })(ordered[i], i);
+        }
+      }
+
+      function toggleFav(id) {
+        var idx = state.favs.indexOf(id);
+        if (idx === -1) {
+          state.favs.unshift(id);
+        } else {
+          state.favs.splice(idx, 1);
+        }
+        saveState();
+        renderShelf();
+        renderAllGrid();
+        updateSelectionUI(false);
+      }
+
+      function syncSortButtons() {
+        var btns = document.querySelectorAll('.sort-btn[data-sort]');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', btns[i].getAttribute('data-sort') === currentSort);
+        }
+      }
+
+      function toggleAllGrid(forceOpen) {
+        var open = typeof forceOpen === 'boolean' ? forceOpen : !allGridPanel.classList.contains('open');
+        allGridPanel.classList.toggle('open', open);
+        document.getElementById('dockAllCircle').classList.toggle('is-on', open);
+        if (open) {
+          renderAllGrid();
+          allGridPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      /* プレビューモーダル */
+      var previewModal = document.getElementById('previewModal');
+      var modalScreen = document.getElementById('modalScreen');
+      var modalTitle = document.getElementById('modalTitle');
+      var modalText = document.getElementById('modalText');
+      var modalPlayBtn = document.getElementById('modalPlayBtn');
+
+      function openPreviewModal(id) {
+        var app = getAppById(id);
+        modalTitle.textContent = app.title;
+        modalText.textContent = app.previewText;
+        modalScreen.innerHTML = renderThumbContent(app);
+
+        if (!app.isWip && app.url) {
+          modalPlayBtn.textContent = 'あそんでみる！';
+          modalPlayBtn.setAttribute('href', app.url);
+          modalPlayBtn.className = 'go-play-btn';
+          modalPlayBtn.style.width = '100%';
+        } else {
+          modalPlayBtn.textContent = 'ただいま つくりちゅう！';
+          modalPlayBtn.removeAttribute('href');
+          modalPlayBtn.className = 'go-play-btn disabled';
+          modalPlayBtn.style.width = '100%';
+        }
+        previewModal.classList.add('open');
+      }
+
+      document.getElementById('openPreviewBtn').addEventListener('click', function () {
+        playWoodSound('select');
+        openPreviewModal(selectedId);
       });
 
-      postBtn.addEventListener('click', function (e) {
-        if (postBtn.getAttribute('href') === '#') {
+      document.getElementById('modalCloseBtn').addEventListener('click', function () {
+        previewModal.classList.remove('open');
+      });
+
+      previewModal.addEventListener('click', function (e) {
+        if (e.target === previewModal) {
+          previewModal.classList.remove('open');
+        }
+      });
+
+      mainPlayBtn.addEventListener('click', function (e) {
+        var app = getAppById(selectedId);
+        if (app.isWip || !app.url) {
           e.preventDefault();
+          return;
+        }
+        playWoodSound('play');
+        recordPlayed(app.id);
+      });
+
+      modalPlayBtn.addEventListener('click', function (e) {
+        var app = getAppById(selectedId);
+        if (app.isWip || !app.url) {
+          e.preventDefault();
+          return;
+        }
+        playWoodSound('play');
+        recordPlayed(app.id);
+      });
+
+      document.getElementById('dockFavBtn').addEventListener('click', function () {
+        playWoodSound('select');
+        toggleFav(selectedId);
+      });
+
+      document.getElementById('dockAllBtn').addEventListener('click', function () {
+        playWoodSound('select');
+        toggleAllGrid();
+      });
+
+      document.getElementById('dockPickBtn').addEventListener('click', function () {
+        playWoodSound('pick');
+        var playable = APPS.filter(function (a) { return !a.isWip; });
+        var pool = playable.length ? playable : APPS;
+        var chosen = pool[Math.floor(Math.random() * pool.length)];
+        recommendedId = chosen.id;
+        selectedId = chosen.id;
+        updateSelectionUI(true);
+      });
+
+      document.getElementById('dockPostBtn').addEventListener('click', function (e) {
+        var el = document.getElementById('dockPostBtn');
+        if (el.getAttribute('href') === '#') {
+          e.preventDefault();
+          playWoodSound('select');
           alert(
             'ましろとおすみへのおてがみポスト\n\n' +
             'こんなことをおしえてね！\n' +
@@ -837,12 +1312,41 @@
         }
       });
 
-      window.addEventListener('resize', function () {
-        var current = document.querySelector('.desk-card.selected') || cards[0];
-        movePreviewIfMobile(current);
+      var sortBtns = document.querySelectorAll('.sort-btn[data-sort]');
+      for (var s = 0; s < sortBtns.length; s++) {
+        (function (btn) {
+          btn.addEventListener('click', function () {
+            playWoodSound('select');
+            currentSort = btn.getAttribute('data-sort');
+            syncSortButtons();
+            renderShelf();
+            renderAllGrid();
+            updateSelectionUI(false);
+          });
+        })(sortBtns[s]);
+      }
+
+      document.getElementById('reorderToggleBtn').addEventListener('click', function () {
+        playWoodSound('select');
+        var on = allGridPanel.classList.toggle('reorder-mode');
+        this.classList.toggle('active', on);
       });
 
-      showPreview('kankatsu', false, null);
+      document.getElementById('closeGridBtn').addEventListener('click', function () {
+        playWoodSound('select');
+        toggleAllGrid(false);
+      });
+
+      var soundBtn = document.getElementById('soundToggleBtn');
+      soundBtn.addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        soundBtn.textContent = soundEnabled ? '♪ おと：ON' : '♪ おと：OFF';
+        soundBtn.classList.toggle('muted', !soundEnabled);
+        if (soundEnabled) playWoodSound('select');
+      });
+
+      renderShelf();
+      updateSelectionUI(false);
     })();
   </script>
 </body>

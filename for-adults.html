@@ -9,10 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --col-science: #3b946e;
+      --col-japanese: #d9534f;
       --col-math: #3b7ec2;
+      --col-science: #3b946e;
+      --col-social: #e5a51a;
       --col-other: #7d5ba6;
-      --col-reading: #d9534f;
     }
     body {
       font-family: 'Noto Sans JP', sans-serif;
@@ -66,10 +67,11 @@
       background: #fdfbf7;
       border: 1.5px solid #ebe3d5;
     }
-    .app-item.science { border-left: 6px solid var(--col-science); }
-    .app-item.math    { border-left: 6px solid var(--col-math); }
-    .app-item.other   { border-left: 6px solid var(--col-other); }
-    .app-item.reading { border-left: 6px solid var(--col-reading); }
+    .app-item.japanese { border-left: 6px solid var(--col-japanese); }
+    .app-item.math     { border-left: 6px solid var(--col-math); }
+    .app-item.science  { border-left: 6px solid var(--col-science); }
+    .app-item.social   { border-left: 6px solid var(--col-social); }
+    .app-item.other    { border-left: 6px solid var(--col-other); }
 
     .app-head {
       display: flex;
@@ -88,11 +90,12 @@
       color: #fff;
       margin-right: 6px;
     }
-    .tag-science { background: var(--col-science); }
-    .tag-math    { background: var(--col-math); }
-    .tag-other   { background: var(--col-other); }
-    .tag-reading { background: var(--col-reading); }
-    .tag-sub     { background: #e8e1d3; color: #2d2b2a; }
+    .tag-japanese { background: var(--col-japanese); }
+    .tag-math     { background: var(--col-math); }
+    .tag-science  { background: var(--col-science); }
+    .tag-social   { background: var(--col-social); color: #2b2623; }
+    .tag-other    { background: var(--col-other); }
+    .tag-sub      { background: #e8e1d3; color: #2d2b2a; }
 
     .go-link {
       display: inline-block;
@@ -142,16 +145,28 @@
     <div class="box">
       <h2>コンテンツ一覧とねらい</h2>
 
-      <div class="app-item science">
+      <div class="app-item japanese">
         <div class="app-head">
           <div>
-            <span class="tag tag-science">理科・生活</span>
-            <span class="tag tag-sub">公開中・全学年</span>
+            <span class="tag tag-japanese">国語・漢字・入力</span>
+            <span class="tag tag-sub">公開中・小学生</span>
           </div>
-          <a href="https://masshironamashiro-png.github.io/petattokansatsu-zukan/" target="_blank" rel="noopener noreferrer" class="go-link">アプリをひらく →</a>
+          <a href="https://masshironamashiro-png.github.io/mozidama-shii/" target="_blank" rel="noopener noreferrer" class="go-link">アプリをひらく →</a>
         </div>
-        <h3>ぺたっとかんさつ図鑑</h3>
-        <p>文章をゼロから書くことにハードルを感じる子でも、スタンプを選ぶだけで観察の視点や記録を残せるアプリです。生活科や自由研究のきっかけにも活用できます。</p>
+        <h3>モジダマしぃ〜</h3>
+        <p>小学校で習う全漢字を収録した「漢字ごはん」の読み方を入力して「しぃ」を育てるアプリです。ごはんによる進化の違いや図鑑集め、友達とのバトル・協力・合体を楽しめ、タイピングやフリック入力の練習にもつながります。</p>
+      </div>
+
+      <div class="app-item japanese">
+        <div class="app-head">
+          <div>
+            <span class="tag tag-japanese">国語・読書</span>
+            <span class="tag tag-sub">公開中・小学生</span>
+          </div>
+          <a href="https://masshironamashiro-png.github.io/shisho-dokusho/" target="_blank" rel="noopener noreferrer" class="go-link">アプリをひらく →</a>
+        </div>
+        <h3>ひみつの図書室</h3>
+        <p>カスタマイズできる自分だけの司書と対話しながら読書記録をつけ、質問に答えることで感想文のもとを無理なくまとめられるウェブアプリです。</p>
       </div>
 
       <div class="app-item math">
@@ -166,34 +181,46 @@
         <p>九九の回答と剣技アクションを組み合わせ、選択肢によるストーリー分岐も楽しめるゲームです。</p>
       </div>
 
+      <div class="app-item science">
+        <div class="app-head">
+          <div>
+            <span class="tag tag-science">理科・生活</span>
+            <span class="tag tag-sub">公開中・全学年</span>
+          </div>
+          <a href="https://masshironamashiro-png.github.io/petattokansatsu-zukan/" target="_blank" rel="noopener noreferrer" class="go-link">アプリをひらく →</a>
+        </div>
+        <h3>ぺたっとかんさつ図鑑</h3>
+        <p>文章をゼロから書くことにハードルを感じる子でも、スタンプを選ぶだけで観察の視点や記録を残せるアプリです。生活科や自由研究のきっかけにも活用できます。</p>
+      </div>
+
+      <div class="app-item social">
+        <div class="app-head">
+          <div>
+            <span class="tag tag-social">社会・地理</span>
+            <span class="tag tag-sub">公開中・全32曲</span>
+          </div>
+          <a href="https://masshironamashiro-png.github.io/todohuken-hihihi/" target="_blank" rel="noopener noreferrer" class="go-link">アプリをひらく →</a>
+        </div>
+        <h3>リズムで日本地図！都道府県ビート！</h3>
+        <p>全32曲のリズムに合わせて都道府県ボタンをタップするゲームです。都道府県名だけでなく県庁所在地や特産品、名所などからも出題され、リズム遊びを通して日本の地理や文化に親しめます。</p>
+      </div>
+
       <div class="app-item other">
         <div class="app-head">
           <div>
-            <span class="tag tag-other">国語・漢字・入力</span>
+            <span class="tag tag-other">その他・創作・記録</span>
             <span class="tag tag-sub">公開中・小学生</span>
           </div>
-          <a href="https://masshironamashiro-png.github.io/mozidama-shii/" target="_blank" rel="noopener noreferrer" class="go-link">アプリをひらく →</a>
+          <a href="https://masshironamashiro-png.github.io/myworld/" target="_blank" rel="noopener noreferrer" class="go-link">アプリをひらく →</a>
         </div>
-        <h3>モジダマしぃ〜</h3>
-        <p>小学校で習う全漢字を収録した「漢字ごはん」の読み方を入力して「しぃ」を育てるアプリです。ごはんによる進化の違いや図鑑集め、友達とのバトル・協力・合体を楽しめ、タイピングやフリック入力の練習にもつながります。</p>
-      </div>
-
-      <div class="app-item reading">
-        <div class="app-head">
-          <div>
-            <span class="tag tag-reading">読書・国語</span>
-            <span class="tag tag-sub">公開中・小学生</span>
-          </div>
-          <a href="https://masshironamashiro-png.github.io/shisho-dokusho/" target="_blank" rel="noopener noreferrer" class="go-link">アプリをひらく →</a>
-        </div>
-        <h3>ひみつの図書室</h3>
-        <p>カスタマイズできる自分だけの司書と対話しながら読書記録をつけ、質問に答えることで感想文のもとを無理なくまとめられるウェブアプリです。</p>
+        <h3>マイワールド-じぶんだけの秘密の場所-</h3>
+        <p>作品やコレクション、考えた遊び方や楽しい記憶、研究したことなどを記録して飾れる空間づくりアプリです。模様替えや家具・キャラクターの自作もでき、工房・美術館・研究所・水族館など自分だけの秘密基地を作れます。</p>
       </div>
 
       <div class="app-item other">
         <div class="app-head">
           <div>
-            <span class="tag tag-other">英語</span>
+            <span class="tag tag-other">その他・英語</span>
             <span class="tag tag-sub">制作中・小学生〜</span>
           </div>
         </div>
@@ -201,10 +228,10 @@
         <p>前置詞ボタンでスライムを操作する2Dアクションを通じ、日本語訳の暗記ではなく空間イメージとして感覚的に捉えることを目指します。</p>
       </div>
 
-      <div class="app-item reading">
+      <div class="app-item japanese">
         <div class="app-head">
           <div>
-            <span class="tag tag-reading">読書・国語</span>
+            <span class="tag tag-japanese">国語・読書</span>
             <span class="tag tag-sub">制作中・小学生全体</span>
           </div>
         </div>
